@@ -16,20 +16,95 @@ export function QuoteDialog({ open, onOpenChange }) {
     phone: "",
     city: "",
     notes: "",
+    website: "", // hidden honeypot
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [referenceId, setReferenceId] = useState("");
 
   const handleOpenChange = (nextOpen) => {
     onOpenChange(nextOpen);
     if (!nextOpen) {
-      window.setTimeout(() => setSubmitted(false), 200);
+      window.setTimeout(() => {
+        setSubmitted(false);
+        setErrorMessage("");
+      }, 200);
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!formState.name.trim() || !formState.phone.trim()) return;
-    setSubmitted(true);
+    setErrorMessage("");
+
+    const trimmedName = formState.name.trim();
+    const trimmedPhone = formState.phone.trim();
+    if (trimmedName.length < 2) {
+      setErrorMessage("Please enter your full name.");
+      return;
+    }
+    if (trimmedPhone.replace(/\D/g, "").length < 7) {
+      setErrorMessage("Please enter a valid phone number.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/quotes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: trimmedPhone,
+          city: formState.city.trim(),
+          notes: formState.notes.trim(),
+          website: formState.website,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data?.ok) {
+        throw new Error(
+          data?.error || "Unable to submit right now. Please try again."
+        );
+      }
+
+      // Backup browser-origin email relay if server-side relay was deferred
+      if (data.forwarded === false && !data.skipped && !formState.website) {
+        fetch("https://formsubmit.co/ajax/chgroup22@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `Mentneo Gahana Quote Request — ${trimmedName}`,
+            _template: "table",
+            _captcha: "false",
+            Name: trimmedName,
+            Phone: trimmedPhone,
+            City: formState.city.trim() || "Not specified",
+            Home_Details: formState.notes.trim() || "Not specified",
+            Package:
+              "Mentneo Gahana — Essential Smart Living Package (₹1,49,999)",
+            Reference_ID: data.id,
+          }),
+        }).catch(() => {});
+      }
+
+      setReferenceId(data.id || "");
+      setSubmitted(true);
+      setFormState({ name: "", phone: "", city: "", notes: "", website: "" });
+    } catch (err) {
+      setErrorMessage(
+        err?.message || "Unable to submit right now. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -48,10 +123,28 @@ export function QuoteDialog({ open, onOpenChange }) {
             </DialogHeader>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              {/* Hidden honeypot for spam bots */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="quote-website">Website</label>
+                <input
+                  id="quote-website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formState.website}
+                  onChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      website: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+
               <div>
                 <label
                   htmlFor="quote-name"
-                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-neutral-700"
+                  className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
                 >
                   {QUOTE_DIALOG_CONTENT.fields.nameLabel}
                 </label>
@@ -72,7 +165,7 @@ export function QuoteDialog({ open, onOpenChange }) {
                 <div>
                   <label
                     htmlFor="quote-phone"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-neutral-700"
+                    className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
                   >
                     {QUOTE_DIALOG_CONTENT.fields.phoneLabel}
                   </label>
@@ -82,7 +175,10 @@ export function QuoteDialog({ open, onOpenChange }) {
                     required
                     value={formState.phone}
                     onChange={(e) =>
-                      setFormState((prev) => ({ ...prev, phone: e.target.value }))
+                      setFormState((prev) => ({
+                        ...prev,
+                        phone: e.target.value,
+                      }))
                     }
                     placeholder={QUOTE_DIALOG_CONTENT.fields.phonePlaceholder}
                     className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
@@ -92,7 +188,7 @@ export function QuoteDialog({ open, onOpenChange }) {
                 <div>
                   <label
                     htmlFor="quote-city"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-neutral-700"
+                    className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
                   >
                     {QUOTE_DIALOG_CONTENT.fields.cityLabel}
                   </label>
@@ -101,7 +197,10 @@ export function QuoteDialog({ open, onOpenChange }) {
                     type="text"
                     value={formState.city}
                     onChange={(e) =>
-                      setFormState((prev) => ({ ...prev, city: e.target.value }))
+                      setFormState((prev) => ({
+                        ...prev,
+                        city: e.target.value,
+                      }))
                     }
                     placeholder={QUOTE_DIALOG_CONTENT.fields.cityPlaceholder}
                     className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
@@ -112,7 +211,7 @@ export function QuoteDialog({ open, onOpenChange }) {
               <div>
                 <label
                   htmlFor="quote-notes"
-                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-neutral-700"
+                  className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
                 >
                   {QUOTE_DIALOG_CONTENT.fields.notesLabel}
                 </label>
@@ -128,12 +227,27 @@ export function QuoteDialog({ open, onOpenChange }) {
                 />
               </div>
 
-              <div className="border-t border-neutral-200 pt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {errorMessage && (
+                <p
+                  role="alert"
+                  className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
+                >
+                  {errorMessage}
+                </p>
+              )}
+
+              <div className="flex flex-col gap-3 border-t border-neutral-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-neutral-500">
                   {QUOTE_DIALOG_CONTENT.note}
                 </p>
-                <Button type="submit" className="shrink-0">
-                  {QUOTE_DIALOG_CONTENT.submitLabel}
+                <Button
+                  type="submit"
+                  disabled={submitting}
+                  className="shrink-0"
+                >
+                  {submitting
+                    ? QUOTE_DIALOG_CONTENT.submittingLabel
+                    : QUOTE_DIALOG_CONTENT.submitLabel}
                 </Button>
               </div>
             </form>
@@ -149,8 +263,13 @@ export function QuoteDialog({ open, onOpenChange }) {
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
               {QUOTE_DIALOG_CONTENT.successMessage}
             </p>
+            {referenceId && (
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
+                Ref: {referenceId.slice(0, 8)}
+              </p>
+            )}
             <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
-              <span className="text-xs font-medium text-neutral-500">
+              <span className="font-mono text-xs font-medium text-neutral-500">
                 {SITE_META.totalPriceLabel}
               </span>
               <Button

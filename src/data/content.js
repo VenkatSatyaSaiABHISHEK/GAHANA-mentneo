@@ -415,7 +415,8 @@ export const QUOTE_DIALOG_CONTENT = {
     notesPlaceholder: "2BHK / 3BHK / Villa, preferred timeline",
   },
   submitLabel: "Submit Quote Request",
+  submittingLabel: "Submitting...",
   successTitle: "Quotation request recorded",
   successMessage:
-    "Thank you. Your inquiry for Mentneo Gahana (Basic Smart Home Automation — ₹1,49,999) has been noted. Final GST treatment and installation scheduling will be shared in your quotation.",
+    "Thank you. Your inquiry for Mentneo Gahana (Basic Smart Home Automation — ₹1,49,999) has been sent to chgroup22@gmail.com. Final GST treatment and installation scheduling will be shared in your quotation.",
 };

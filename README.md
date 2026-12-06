@@ -17,6 +17,8 @@ Official single-page product website for **Mentneo Gahana** (*Essential Smart Li
 ## Project Structure
 
 ```text
+api/
+  quotes.js                       # Zero-env Vercel serverless quote cache & chgroup22@gmail.com relay
 public/
   favicon.svg
   images/
