@@ -183,7 +183,7 @@ export function WhatsIncluded() {
             </div>
           </div>
 
-          {/* Right Scrolling Feature Chapters (Active = pure black, others = light grey) */}
+          {/* Right Scrolling Feature Chapters (Desktop: active=black/inactive=grey; Mobile: always readable black) */}
           <div className="lg:col-span-7">
             <div className="divide-y divide-neutral-200">
               {PACKAGE_FEATURES.map((feature, index) => {
@@ -195,20 +195,20 @@ export function WhatsIncluded() {
                     ref={(el) => {
                       itemRefs.current[index] = el;
                     }}
-                    className={`py-12 first:pt-0 lg:py-24 lg:first:pt-4 transition-colors duration-500 ${
-                      isActive ? "text-black" : "text-neutral-300"
-                    }`}
+                    className="py-10 first:pt-0 lg:py-24 lg:first:pt-4 transition-colors duration-500"
                   >
                     <div className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em]">
                       <span
                         className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                          isActive ? "bg-accent" : "bg-neutral-300"
+                          isActive ? "bg-accent" : "bg-accent lg:bg-neutral-300"
                         }`}
                         aria-hidden="true"
                       />
                       <span
                         className={`transition-colors duration-300 ${
-                          isActive ? "text-black" : "text-neutral-300"
+                          isActive
+                            ? "text-black"
+                            : "text-black lg:text-neutral-300"
                         }`}
                       >
                         {feature.number}
@@ -217,7 +217,9 @@ export function WhatsIncluded() {
 
                     <h3
                       className={`mt-4 font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl transition-colors duration-300 ${
-                        isActive ? "text-black" : "text-neutral-300"
+                        isActive
+                          ? "text-black"
+                          : "text-black lg:text-neutral-300"
                       }`}
                     >
                       {feature.shortTitle}
@@ -225,7 +227,9 @@ export function WhatsIncluded() {
 
                     <p
                       className={`mt-4 max-w-xl text-base leading-relaxed sm:text-lg transition-colors duration-300 ${
-                        isActive ? "text-neutral-600" : "text-neutral-300"
+                        isActive
+                          ? "text-neutral-600"
+                          : "text-neutral-600 lg:text-neutral-300"
                       }`}
                     >
                       {feature.summary}
@@ -233,14 +237,18 @@ export function WhatsIncluded() {
 
                     <ul
                       className={`mt-6 space-y-2.5 text-sm font-medium sm:text-base transition-colors duration-300 ${
-                        isActive ? "text-black" : "text-neutral-300"
+                        isActive
+                          ? "text-black"
+                          : "text-black lg:text-neutral-300"
                       }`}
                     >
                       {feature.points.map((point) => (
                         <li key={point} className="flex items-center gap-3">
                           <span
                             className={`h-px w-4 transition-colors duration-300 ${
-                              isActive ? "bg-neutral-500" : "bg-neutral-200"
+                              isActive
+                                ? "bg-neutral-500"
+                                : "bg-neutral-400 lg:bg-neutral-200"
                             }`}
                             aria-hidden="true"
                           />

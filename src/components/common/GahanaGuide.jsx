@@ -11,6 +11,7 @@ const SECTION_IDS = [
   "features",
   "how-it-works",
   "app",
+  "new-products",
   "pricing",
   "final-cta",
   "contact",
@@ -240,7 +241,7 @@ export function GahanaGuide({ onOpenQuote }) {
               transition={{ duration: 0.2 }}
               role="status"
               aria-live="polite"
-              className="relative mb-4 max-w-[205px] rounded-2xl border border-neutral-200 bg-white/95 px-3.5 py-2.5 pr-7 text-xs leading-snug text-black shadow-lg backdrop-blur-sm sm:mb-6 sm:max-w-[255px] sm:px-4 sm:py-3 sm:pr-8 sm:text-[13px]"
+              className="relative mb-4 max-w-[185px] rounded-2xl border border-neutral-200 bg-white/95 px-3 py-2 pr-7 text-[11px] leading-snug text-black shadow-lg backdrop-blur-sm sm:mb-5 sm:max-w-[210px] sm:px-3.5 sm:py-2.5 sm:pr-7 sm:text-xs"
             >
               <button
                 type="button"

@@ -35,9 +35,11 @@ src/
     useReducedMotion.js           # prefers-reduced-motion media query hook
   components/
     common/
-      SmartHouseSVG.jsx           # Animated cutaway Smart House inline SVG (scroll-linked)
-      OdometerPrice.jsx           # Indian-formatted rolling digit odometer (₹1,49,999)
-      GahanaGuide.jsx             # Fixed bottom-right Tech Guide avatar + section speech bubble
+      SmartHouseScene.jsx         # GSAP-animated soft-3D cutaway Smart House
+      InteractiveHouseSim.jsx     # Soft-3D live simulation synced with Mobile App
+      SaraGlobe.jsx               # Monochrome rotating 3D dotted globe for Sara AI
+      OdometerPrice.jsx           # Indian-formatted rolling digit odometer
+      GahanaGuide.jsx             # Fixed bottom-right soft-3D Mascot + speech bubble
       GuideBooklet.jsx            # Bottom sheet with Embla swipeable navigation cards
       QuoteDialog.jsx             # Accessible quotation inquiry modal (Radix Dialog)
       ScrollTextReveal.jsx        # Scroll-linked word-by-word text reveal
@@ -45,6 +47,7 @@ src/
     ui/
       button.jsx
       dialog.jsx
+      slider.jsx
       switch.jsx
     Navbar.jsx
     Hero.jsx
@@ -52,8 +55,10 @@ src/
     NumberedFeatures.jsx
     HowItWorks.jsx
     AppShowcase.jsx
+    NewProductsPromo.jsx
     Pricing.jsx
     FinalCTA.jsx
+    ContactCard.jsx
     Footer.jsx
 ```
 

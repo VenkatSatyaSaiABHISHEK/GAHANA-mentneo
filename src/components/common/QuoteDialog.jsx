@@ -10,7 +10,7 @@ import {
 import { Button } from "../ui/button";
 import { QUOTE_DIALOG_CONTENT, SITE_META } from "../../data/content";
 
-export function QuoteDialog({ open, onOpenChange }) {
+export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
   const [formState, setFormState] = useState({
     name: "",
     phone: "",
@@ -18,10 +18,13 @@ export function QuoteDialog({ open, onOpenChange }) {
     notes: "",
     website: "", // hidden honeypot
   });
+  const [notesEdited, setNotesEdited] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState("");
+
+  const displayedNotes = notesEdited ? formState.notes : prefillNote || formState.notes;
 
   const handleOpenChange = (nextOpen) => {
     onOpenChange(nextOpen);
@@ -29,6 +32,7 @@ export function QuoteDialog({ open, onOpenChange }) {
       window.setTimeout(() => {
         setSubmitted(false);
         setErrorMessage("");
+        setNotesEdited(false);
       }, 200);
     }
   };
@@ -60,7 +64,7 @@ export function QuoteDialog({ open, onOpenChange }) {
           name: trimmedName,
           phone: trimmedPhone,
           city: formState.city.trim(),
-          notes: formState.notes.trim(),
+          notes: displayedNotes.trim(),
           website: formState.website,
         }),
       });
@@ -87,7 +91,7 @@ export function QuoteDialog({ open, onOpenChange }) {
             Name: trimmedName,
             Phone: trimmedPhone,
             City: formState.city.trim() || "Not specified",
-            Home_Details: formState.notes.trim() || "Not specified",
+            Home_Details: displayedNotes.trim() || "Not specified",
             Package:
               "Mentneo Gahana — Essential Smart Living Package (₹1,49,999)",
             Reference_ID: data.id,
@@ -218,10 +222,11 @@ export function QuoteDialog({ open, onOpenChange }) {
                 <textarea
                   id="quote-notes"
                   rows={2}
-                  value={formState.notes}
-                  onChange={(e) =>
-                    setFormState((prev) => ({ ...prev, notes: e.target.value }))
-                  }
+                  value={displayedNotes}
+                  onChange={(e) => {
+                    setNotesEdited(true);
+                    setFormState((prev) => ({ ...prev, notes: e.target.value }));
+                  }}
                   placeholder={QUOTE_DIALOG_CONTENT.fields.notesPlaceholder}
                   className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
                 />

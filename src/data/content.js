@@ -5,8 +5,8 @@ export const SITE_META = {
   packageSubtitle: "Essential Smart Living Package",
   priceFormatted: "₹1,49,999",
   priceNumeric: 149999,
-  priceLabel: "PACKAGE PRICE: ₹1,49,999",
-  totalPriceLabel: "TOTAL PACKAGE PRICE: ₹1,49,999",
+  priceLabel: "STARTING FROM ₹1,49,999",
+  totalPriceLabel: "STARTING FROM ₹1,49,999",
   gstNote: "GST treatment to be confirmed in final quotation.",
   tagline: "Smart Living Made Affordable. Your Home. Your Control.",
   copyright: "© Mentneo",
@@ -36,7 +36,7 @@ export const HERO_CONTENT = {
   ],
   primaryCta: "Get a Quote",
   secondaryCta: "See the Package",
-  priceSummary: "PACKAGE PRICE: ₹1,49,999",
+  priceSummary: "STARTING FROM ₹1,49,999",
   scrollHint: "Scroll to explore",
 };
 
@@ -49,13 +49,13 @@ export const PACKAGE_FEATURES = [
     gradientClass: "from-amber-50 via-yellow-50/60 to-white",
     heading: "01. SMART LIGHT AUTOMATION",
     shortTitle: "Smart Light Automation",
-    shortSpec: "Up to 20 Smart Light Points",
+    shortSpec: "20 to 70+ Smart Light Points (Scalable)",
     summary:
-      "Manage lighting across every primary room without changing how your home feels. Turn individual light points on or off directly from your phone.",
+      "Manage lighting across every primary room—whether a compact 20-light layout or an expansive 50 to 70+ light residence. Control every circuit from your phone, wall panel, or voice.",
     points: [
-      "Up to 20 Smart Light Points",
+      "20+ Smart Light Points (Scalable to 50–70+ Lights)",
       "Individual ON/OFF Control",
-      "Mobile App Control",
+      "Mobile App, Smart Panel & Sara Voice Control",
     ],
     image: {
       src: "/images/hero-family-lights.webp",
@@ -70,13 +70,13 @@ export const PACKAGE_FEATURES = [
     gradientClass: "from-sky-50 via-blue-50/60 to-white",
     heading: "02. SMART FAN AUTOMATION",
     shortTitle: "Smart Fan Automation",
-    shortSpec: "Up to 5 Smart Fan Points",
+    shortSpec: "5+ Smart Fan Points (Expandable by Room)",
     summary:
-      "Control ceiling fans across bedrooms and living areas with precision. Individual switching brings calm everyday convenience right to your pocket.",
+      "Control ceiling fans across bedrooms and living areas with precision. Scale effortlessly from 5 fan points up to multi-floor villa requirements.",
     points: [
-      "Up to 5 Smart Fan Points",
+      "5+ Smart Fan Points (Expandable by Room)",
       "Individual ON/OFF Control",
-      "Mobile App Control",
+      "Mobile App & Smart Panel Control",
     ],
     image: {
       src: "/images/fan-control.webp",
@@ -91,9 +91,9 @@ export const PACKAGE_FEATURES = [
     gradientClass: "from-emerald-50 via-green-50/60 to-white",
     heading: "03. SMART DOOR SECURITY",
     shortTitle: "Smart Door Security",
-    shortSpec: "1 Smart Door Sensor",
+    shortSpec: "1 Smart Door Sensor (Expandable)",
     summary:
-      "Stay informed whenever your main entry door opens or closes. Real-time status monitoring sends instant alerts directly to your smartphone.",
+      "Stay informed whenever your main entry door opens or closes. Real-time status monitoring sends instant alerts directly to your phone and wall panel.",
     points: [
       "1 Smart Door Sensor",
       "Door Open/Close Status Monitoring",
@@ -112,13 +112,13 @@ export const PACKAGE_FEATURES = [
     gradientClass: "from-violet-50 via-purple-50/60 to-white",
     heading: "04. SMART SECURITY CAMERA",
     shortTitle: "Smart Security Camera",
-    shortSpec: "1 Smart Wi-Fi Camera",
+    shortSpec: "1 Smart Wi-Fi Camera (Multi-Cam Ready)",
     summary:
-      "Keep an eye on your home whether you are inside or away. Access live video straight from the mobile app whenever an internet connection is available.",
+      "Keep an eye on every room whether you are inside or away. Tap any room camera view for instant zoom and live video monitoring whenever internet is available.",
     points: [
-      "1 Smart Wi-Fi Camera",
+      "1 Smart Wi-Fi Camera (Expandable)",
       "Live Video Monitoring",
-      "Mobile App Camera Access",
+      "Mobile App & Panel Camera Access",
       "Remote Viewing (Internet Required)",
     ],
     image: {
@@ -130,19 +130,18 @@ export const PACKAGE_FEATURES = [
     number: "05",
     id: "gahana-mobile-application",
     houseZone: "phone",
-    segmentLabel: "App",
+    segmentLabel: "App & Panel",
     gradientClass: "from-rose-50 via-pink-50/60 to-white",
-    heading: "05. GAHANA MOBILE APPLICATION",
-    shortTitle: "Gahana Mobile Application",
-    shortSpec: "Dedicated Smart Home Dashboard",
+    heading: "05. MOBILE APP, SMART PANEL & SARA AI",
+    shortTitle: "App, Smart Panel & Sara AI",
+    shortSpec: "Mobile App · Touch Panel · Sara Voice",
     summary:
-      "Every connected device meets in one clear mobile interface. View light switches, fan controls, door sensor status, and live camera feeds together.",
+      "Control every point through the Gahana Mobile Application, a dedicated iPad-style Digital Smart Wall Panel, and Sara AI—your virtual voice assistant synced through the Gahana Gateway.",
     points: [
       "Dedicated Smart Home Dashboard",
-      "Light & Fan Controls",
-      "Door Sensor Status",
-      "Live Camera Access",
-      "Smartphone-Based Control",
+      "Digital Touch Wall Smart Panel",
+      "Sara AI Virtual Voice Assistant",
+      "Door Sensor Status & Live Camera Access",
     ],
     image: {
       src: "/images/phone-dashboard.webp",
@@ -153,18 +152,18 @@ export const PACKAGE_FEATURES = [
     number: "06",
     id: "installation-configuration",
     houseZone: "controller",
-    segmentLabel: "Installation",
+    segmentLabel: "Gateway & Setup",
     gradientClass: "from-neutral-100 via-zinc-50/80 to-white",
-    heading: "06. INSTALLATION & CONFIGURATION",
-    shortTitle: "Installation & Configuration",
-    shortSpec: "End-to-End Setup & Testing",
+    heading: "06. GATEWAY, INSTALLATION & CONFIGURATION",
+    shortTitle: "Gateway & Installation",
+    shortSpec: "Full Smart Gateway · Relays · Testing",
     summary:
-      "Complete physical setup, relay integration, camera mounting, and app pairing handled cleanly—ending with full system testing and live walkthrough.",
+      "Complete physical setup of the Gahana Smart Gateway Hub, relay integration, smart touch panel mounting, camera setup, and live Sara voice demonstration.",
     points: [
-      "Smart Controller Installation",
+      "Full Smart Gateway & Controller Installation",
       "Relay Integration",
-      "Camera Setup",
-      "Mobile App Configuration",
+      "Smart Panel & Camera Setup",
+      "Mobile App & Sara AI Configuration",
       "Testing & Demonstration",
     ],
     image: {
@@ -178,7 +177,7 @@ export const WHATS_INCLUDED_CONTENT = {
   eyebrow: "Essential Smart Living Package",
   heading: "What's included",
   subheading:
-    "Six coordinated hardware, software, and installation pillars engineered to transform an everyday home into a responsive space.",
+    "Six coordinated hardware, touch-panel, Sara AI, and installation pillars engineered to scale from apartments to full villas.",
 };
 
 export const NUMBERED_FEATURES_CONTENT = {
@@ -193,13 +192,13 @@ export const HOW_IT_WORKS_CONTENT = {
     {
       step: "01",
       title: "Install",
-      subtitle: "Smart Controller Installation & Relay Integration",
+      subtitle: "Smart Gateway, Panel & Relay Integration",
       description:
-        "Our team handles Smart Controller Installation, clean Relay Integration behind existing switchboards, and Camera Setup with minimal disruption.",
+        "Our team handles Full Smart Gateway Installation, clean Relay Integration behind existing switchboards, Smart Panel mounting, and Camera Setup.",
       highlights: [
-        "Smart Controller Installation",
+        "Full Smart Gateway Hub",
         "Relay Integration",
-        "Camera Setup",
+        "Smart Panel & Camera Setup",
       ],
       image: {
         src: "/images/technician-install.webp",
@@ -209,13 +208,13 @@ export const HOW_IT_WORKS_CONTENT = {
     {
       step: "02",
       title: "Configure",
-      subtitle: "Mobile App Configuration & Testing",
+      subtitle: "Mobile App, Smart Panel & Sara AI Setup",
       description:
-        "We connect every light point, fan point, door sensor, and Wi-Fi camera to your Gahana Mobile Application, followed by Testing & Demonstration.",
+        "We pair every light point, fan point, door sensor, and Wi-Fi camera with your Gahana App, Digital Touch Panel, and Sara AI Voice Assistant.",
       highlights: [
-        "Mobile App Configuration",
+        "App & Panel Sync",
+        "Sara AI Pairing",
         "Testing & Demonstration",
-        "Door Sensor & Camera Pairing",
       ],
       image: {
         src: "/images/security-camera.webp",
@@ -224,14 +223,14 @@ export const HOW_IT_WORKS_CONTENT = {
     },
     {
       step: "03",
-      title: "Control from your phone",
-      subtitle: "Dedicated Smart Home Dashboard",
+      title: "Control from anywhere",
+      subtitle: "Phone, Wall Panel & Sara Voice",
       description:
-        "Switch up to 20 lights and 5 fans individually, monitor door open/close status notifications, and open live video monitoring right from your phone.",
+        "Switch 20 to 70+ lights and fans individually, monitor door open/close notifications, talk to Sara, and zoom into live room cameras.",
       highlights: [
         "Light & Fan Controls",
-        "Door Sensor Status",
-        "Live Camera Access",
+        "Smart Panel & Sara AI",
+        "Live Camera Room Zoom",
       ],
       image: {
         src: "/images/phone-dashboard.webp",
@@ -243,9 +242,9 @@ export const HOW_IT_WORKS_CONTENT = {
 
 export const APP_SHOWCASE_CONTENT = {
   eyebrow: "05. GAHANA MOBILE APPLICATION",
-  heading: "One dashboard for the entire package.",
+  heading: "One dashboard for the entire home.",
   revealParagraph:
-    "The Gahana Mobile Application brings your Dedicated Smart Home Dashboard together in one calm place—giving you instant Light & Fan Controls across up to 20 lights and 5 fans, real-time Door Sensor Status alerts, and Live Camera Access with Smartphone-Based Control wherever you have internet.",
+    "The Gahana Mobile Application brings your Dedicated Smart Home Dashboard together in one calm place—giving you instant Light & Fan Controls across 20 to 70+ smart points, real-time Door Sensor Status alerts, and Live Camera Access with Smartphone-Based Control wherever you have internet.",
   highlights: [
     "Dedicated Smart Home Dashboard",
     "Light & Fan Controls",
@@ -253,45 +252,93 @@ export const APP_SHOWCASE_CONTENT = {
     "Live Camera Access",
     "Smartphone-Based Control",
   ],
-  mockupDevices: {
-    lights: [
-      { id: "living-main", name: "Living Room Cove", initialOn: true },
-      { id: "dining-pendant", name: "Dining Pendants", initialOn: true },
-      { id: "master-bed", name: "Master Bedroom", initialOn: false },
-      { id: "foyer-spot", name: "Entry Foyer", initialOn: true },
+};
+
+export const NEW_PRODUCTS_CONTENT = {
+  eyebrow: "NEW PRODUCTS · MENTNEO ECOSYSTEM",
+  heading: "Built for what comes next.",
+  subheading:
+    "Beyond the Basic Smart Home Automation package, Mentneo is introducing two flagship additions designed to elevate everyday control.",
+  ctaLabel: "Inquire About Upgrades",
+  smartPanel: {
+    tag: "New Product · Wall Touch Console",
+    title: "Gahana Smart Panel",
+    description:
+      "A sleek wall-mounted digital touch panel—like a dedicated architectural tablet built into your home—giving family members and guests instant one-touch control over lights, fans, door security, and camera views.",
+    highlights: [
+      "Flush-Mount Digital Touch Display",
+      "Room-by-Room Scene & Device Control",
+      "Direct Live Camera & Door Alert View",
     ],
-    fans: [
-      { id: "living-fan", name: "Living Ceiling Fan", initialOn: true },
-      { id: "master-fan", name: "Master Fan", initialOn: false },
+  },
+  sara: {
+    tag: "New Product · Virtual Voice Assistant",
+    title: "Meet Sara",
+    description:
+      "Sara is Mentneo's upcoming virtual AI voice assistant. Speak naturally to switch lights across 20 to 70+ points, adjust ceiling fans, check door sensor status, or check in on your home—hands-free.",
+    highlights: [
+      "Natural Voice Command Recognition",
+      "Room-Aware Light, Fan & Security Control",
+      "Seamless Sync with Gahana App & Smart Panel",
     ],
-    door: {
-      name: "Main Door Sensor",
-      statusClosed: "Closed",
-      statusOpen: "Open",
-    },
-    camera: {
-      name: "1 Smart Wi-Fi Camera",
-      status: "Live Video Monitoring",
-      note: "Remote Viewing (Internet Required)",
-    },
   },
 };
 
 export const PRICING_CONTENT = {
   eyebrow: "PACKAGE INVESTMENT",
   heading: "BASIC SMART HOME AUTOMATION",
-  subtitle: "Essential Smart Living Package",
-  totalLabel: "TOTAL PACKAGE PRICE:",
+  subtitle:
+    "Starting from ₹1,49,999 for the Essential Package—scaling flexibly up to 2x+ for larger 50–70+ light homes and villas.",
+  startingBadge: "Starting from ₹1,49,999",
+  totalLabel: "ESTIMATED PACKAGE INVESTMENT:",
   priceAmount: 149999,
   priceFormatted: "₹1,49,999",
   gstNote: "GST treatment to be confirmed in final quotation.",
-  cardTitle: "Included in the package",
+  cardTitle: "Configure your home scale",
   ctaLabel: "Get a Quote",
+  presets: [
+    {
+      id: "essential-start",
+      label: "Essential Package",
+      sublabel: "Starting · 4 Rooms · 20 Lights · 5 Fans",
+      rooms: 4,
+      lights: 20,
+      fans: 5,
+      doorSensor: true,
+      camera: true,
+      smartPanel: false,
+      saraVoice: false,
+    },
+    {
+      id: "signature-50",
+      label: "Signature 50-Light",
+      sublabel: "6 Rooms · 50 Lights · Smart Panel",
+      rooms: 6,
+      lights: 50,
+      fans: 8,
+      doorSensor: true,
+      camera: true,
+      smartPanel: true,
+      saraVoice: true,
+    },
+    {
+      id: "villa-70",
+      label: "Grand Villa (2x+)",
+      sublabel: "8 Rooms · 70 Lights · 12 Fans · Full AI",
+      rooms: 8,
+      lights: 70,
+      fans: 12,
+      doorSensor: true,
+      camera: true,
+      smartPanel: true,
+      saraVoice: true,
+    },
+  ],
 };
 
 export const FINAL_CTA_CONTENT = {
   lines: ["Smart Living Made Affordable.", "Your Home. Your Control."],
-  subtext: "Mentneo Gahana — Essential Smart Living Package at ₹1,49,999.",
+  subtext: "Mentneo Gahana — Starting from ₹1,49,999.",
   ctaLabel: "Get a Quote",
 };
 
@@ -334,8 +381,9 @@ export const GUIDE_CONTENT = {
     package: "This is what you get in the package.",
     features: "Six smart features, each one explained.",
     "how-it-works": "Install, configure, then control it from your phone.",
-    app: "Everything in one dashboard on your phone.",
-    pricing: "One simple package price.",
+    app: "Tap the app toggles to see the 3D house respond live.",
+    "new-products": "Explore our upcoming Smart Panel & Sara AI.",
+    pricing: "Starting from ₹1,49,999 — scale lights up to 70+ for your villa.",
     "final-cta": "Smart living made affordable. Ready to get a quote?",
     contact: "Here is how to reach us. Call or save the contact!",
   },
@@ -347,7 +395,7 @@ export const GUIDE_CONTENT = {
       icon: "package",
       title: "What's included",
       description:
-        "20 smart light points, 5 smart fan points, 1 door sensor, 1 Wi-Fi camera, app & installation.",
+        "20 to 70+ smart light points, 5+ fans, door sensor, Wi-Fi camera, Smart Panel, Sara AI & Gateway.",
       buttonLabel: "View Package",
       target: "#package",
     },
@@ -356,17 +404,17 @@ export const GUIDE_CONTENT = {
       icon: "wrench",
       title: "How it works",
       description:
-        "Three clean steps from smart controller installation and configuration to daily phone control.",
+        "Full Smart Gateway & Panel installation, Sara configuration, and effortless daily control.",
       buttonLabel: "See Steps",
       target: "#how-it-works",
     },
     {
       id: "the-app",
       icon: "smartphone",
-      title: "The app",
+      title: "Simulator, Panel & Sara",
       description:
-        "Dedicated Smart Home Dashboard for light & fan toggles, door alerts, and live camera view.",
-      buttonLabel: "Explore App",
+        "Control the live 4-room house via Mobile App, Wall Touch Panel, Gateway Hub, or Sara AI.",
+      buttonLabel: "Try Live Controls",
       target: "#app",
     },
     {
@@ -374,8 +422,8 @@ export const GUIDE_CONTENT = {
       icon: "tag",
       title: "Package price",
       description:
-        "TOTAL PACKAGE PRICE: ₹1,49,999. GST treatment to be confirmed in final quotation.",
-      buttonLabel: "See Pricing",
+        "Starting from ₹1,49,999 and scaling cleanly for 50–70+ light homes and villas.",
+      buttonLabel: "Estimate Price",
       target: "#pricing",
     },
     {
@@ -402,7 +450,7 @@ export const GUIDE_CONTENT = {
 export const QUOTE_DIALOG_CONTENT = {
   title: "Request a Quotation",
   description:
-    "Mentneo Gahana — Essential Smart Living Package (₹1,49,999). Share your details and our team will prepare your final quotation.",
+    "Mentneo Gahana — Basic Smart Home Automation (Starting from ₹1,49,999). Share your details for your custom quotation.",
   note: "GST treatment to be confirmed in final quotation.",
   fields: {
     nameLabel: "Full Name",
@@ -418,5 +466,5 @@ export const QUOTE_DIALOG_CONTENT = {
   submittingLabel: "Submitting...",
   successTitle: "Quotation request recorded",
   successMessage:
-    "Thank you. Your inquiry for Mentneo Gahana (Basic Smart Home Automation — ₹1,49,999) has been sent to chgroup22@gmail.com. Final GST treatment and installation scheduling will be shared in your quotation.",
+    "Thank you. Your inquiry for Mentneo Gahana has been sent to chgroup22@gmail.com. Final GST treatment and installation scheduling will be shared in your quotation.",
 };

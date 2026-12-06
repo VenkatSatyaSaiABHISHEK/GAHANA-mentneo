@@ -23,7 +23,7 @@ function OdometerDigit({ digit, index, shouldRoll, reducedMotion }) {
           transform: `translate3d(0, -${targetIndex * SLOT_HEIGHT_EM}em, 0)`,
           transition:
             shouldRoll && !reducedMotion
-              ? `transform ${0.85 + index * 0.11}s cubic-bezier(0.16, 1, 0.3, 1)`
+              ? `transform ${0.65 + index * 0.08}s cubic-bezier(0.16, 1, 0.3, 1)`
               : "none",
         }}
       >
@@ -42,8 +42,8 @@ function OdometerDigit({ digit, index, shouldRoll, reducedMotion }) {
 }
 
 /**
- * Luxury odometer price display formatted in Indian grouping (₹1,49,999).
- * Default resting value is ALWAYS ₹1,49,999 (never ₹0).
+ * Luxury odometer price display formatted in Indian grouping (₹49,999 – ₹1,49,999).
+ * Default resting value is NEVER ₹0.
  */
 export function OdometerPrice({ amount = 149999, className = "" }) {
   const containerRef = useRef(null);
@@ -64,15 +64,30 @@ export function OdometerPrice({ amount = 149999, className = "" }) {
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
+  // Key digits from the right so 5-digit (49,999) <-> 6-digit (1,49,999) smoothly align
   const charItems = useMemo(() => {
+    const chars = formatted.split("");
+    const total = chars.length;
     const items = [];
-    let digitIdx = 0;
-    for (const char of formatted) {
+    let digitCounter = 0;
+    for (let idx = 0; idx < total; idx += 1) {
+      const char = chars[idx];
+      const fromRightKey = total - idx;
       if (/\d/.test(char)) {
-        items.push({ char, isDigit: true, digitIdx });
-        digitIdx += 1;
+        items.push({
+          char,
+          isDigit: true,
+          digitIdx: digitCounter,
+          stableKey: `d-${fromRightKey}`,
+        });
+        digitCounter += 1;
       } else {
-        items.push({ char, isDigit: false, digitIdx: -1 });
+        items.push({
+          char,
+          isDigit: false,
+          digitIdx: -1,
+          stableKey: `s-${fromRightKey}-${char}`,
+        });
       }
     }
     return items;
@@ -86,10 +101,10 @@ export function OdometerPrice({ amount = 149999, className = "" }) {
       aria-label={formatted}
       className={`inline-flex items-center font-mono tabular-nums leading-none ${className}`}
     >
-      {charItems.map((item, idx) =>
+      {charItems.map((item) =>
         item.isDigit ? (
           <OdometerDigit
-            key={`digit-${idx}`}
+            key={item.stableKey}
             digit={item.char}
             index={item.digitIdx}
             shouldRoll={shouldRoll}
@@ -97,7 +112,7 @@ export function OdometerPrice({ amount = 149999, className = "" }) {
           />
         ) : (
           <span
-            key={`sep-${idx}`}
+            key={item.stableKey}
             aria-hidden="true"
             className={`inline-flex items-center leading-none ${
               item.char === "₹" ? "mr-[0.06em]" : "mx-[0.01em]"

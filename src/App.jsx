@@ -7,6 +7,7 @@ import { WhatsIncluded } from "./components/WhatsIncluded";
 import { NumberedFeatures } from "./components/NumberedFeatures";
 import { HowItWorks } from "./components/HowItWorks";
 import { AppShowcase } from "./components/AppShowcase";
+import { NewProductsPromo } from "./components/NewProductsPromo";
 import { Pricing } from "./components/Pricing";
 import { FinalCTA } from "./components/FinalCTA";
 import { ContactCard } from "./components/ContactCard";
@@ -16,32 +17,41 @@ import { GahanaGuide } from "./components/common/GahanaGuide";
 
 export default function App() {
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [quotePrefillNote, setQuotePrefillNote] = useState("");
   const reducedMotion = useReducedMotion();
 
   useLenis(reducedMotion);
 
-  const openQuoteModal = () => setQuoteOpen(true);
+  const openQuoteModal = (note) => {
+    setQuotePrefillNote(typeof note === "string" ? note : "");
+    setQuoteOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <Navbar onOpenQuote={openQuoteModal} />
+      <Navbar onOpenQuote={() => openQuoteModal("")} />
 
       <main>
-        <Hero onOpenQuote={openQuoteModal} />
+        <Hero onOpenQuote={() => openQuoteModal("")} />
         <WhatsIncluded />
         <NumberedFeatures />
         <HowItWorks />
         <AppShowcase />
+        <NewProductsPromo onOpenQuote={openQuoteModal} />
         <Pricing onOpenQuote={openQuoteModal} />
-        <FinalCTA onOpenQuote={openQuoteModal} />
+        <FinalCTA onOpenQuote={() => openQuoteModal("")} />
         <ContactCard />
       </main>
 
       <Footer />
 
-      <GahanaGuide onOpenQuote={openQuoteModal} />
+      <GahanaGuide onOpenQuote={() => openQuoteModal("")} />
 
-      <QuoteDialog open={quoteOpen} onOpenChange={setQuoteOpen} />
+      <QuoteDialog
+        open={quoteOpen}
+        onOpenChange={setQuoteOpen}
+        prefillNote={quotePrefillNote}
+      />
     </div>
   );
 }

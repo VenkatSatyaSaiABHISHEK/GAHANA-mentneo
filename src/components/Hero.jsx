@@ -32,9 +32,9 @@ export function Hero({ onOpenQuote }) {
     setActiveZone(HERO_SCROLL_ZONES[zoneIndex]);
   });
 
-  const handleSeePackage = (event) => {
+  const handleNavClick = (event, target) => {
     event.preventDefault();
-    scrollToSection("#package");
+    scrollToSection(target);
   };
 
   return (
@@ -51,7 +51,7 @@ export function Hero({ onOpenQuote }) {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6"
         >
-          <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+          <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
             <span className="inline-flex items-center gap-2 text-black">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-accent"
@@ -69,7 +69,7 @@ export function Hero({ onOpenQuote }) {
             {HERO_CONTENT.title}
           </h1>
 
-          <div className="mt-5 sm:mt-6">
+          <div className="mt-4 sm:mt-5">
             <WordRotator
               phrases={HERO_CONTENT.rotatingPhrases}
               intervalMs={2000}
@@ -77,19 +77,19 @@ export function Hero({ onOpenQuote }) {
             />
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
             <Button size="lg" onClick={onOpenQuote}>
               {HERO_CONTENT.primaryCta}
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href="#package" onClick={handleSeePackage}>
+              <a href="#package" onClick={(e) => handleNavClick(e, "#package")}>
                 {HERO_CONTENT.secondaryCta}
               </a>
             </Button>
           </div>
 
-          <div className="mt-10 border-t border-neutral-200 pt-5">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+          <div className="mt-8 border-t border-neutral-200 pt-4 sm:mt-10 sm:pt-5">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
               {HERO_CONTENT.priceSummary}
             </p>
           </div>
@@ -112,7 +112,7 @@ export function Hero({ onOpenQuote }) {
       <div className="mx-auto mt-8 flex w-full max-w-7xl items-center justify-between px-6 sm:px-8 lg:px-12">
         <a
           href="#package"
-          onClick={handleSeePackage}
+          onClick={(e) => handleNavClick(e, "#package")}
           className="group inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500 transition-colors hover:text-black"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 transition-colors group-hover:border-black">

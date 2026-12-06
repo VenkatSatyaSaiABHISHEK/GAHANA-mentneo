@@ -39,6 +39,30 @@
     overflow-x: clip;
   }
 
+  /* Modern minimal scrollbar */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d8 transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #d4d4d8;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #71717a;
+  }
+
   h1,
   h2,
   h3,
@@ -54,20 +78,20 @@
 
 /* Fluid editorial scale helpers */
 .text-hero-display {
-  font-size: clamp(3.25rem, 7.6vw, 6.75rem);
-  line-height: 0.94;
-  letter-spacing: -0.038em;
+  font-size: clamp(2.45rem, 7.4vw, 6.5rem);
+  line-height: 1.01;
+  letter-spacing: -0.036em;
 }
 
 .text-section-display {
-  font-size: clamp(2.15rem, 4.4vw, 3.75rem);
-  line-height: 1.03;
+  font-size: clamp(1.85rem, 4.3vw, 3.65rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
 }
 
 .text-closing-display {
-  font-size: clamp(2.4rem, 5.8vw, 5.25rem);
-  line-height: 1.04;
+  font-size: clamp(2.05rem, 5.6vw, 5.1rem);
+  line-height: 1.07;
   letter-spacing: -0.035em;
 }
 
