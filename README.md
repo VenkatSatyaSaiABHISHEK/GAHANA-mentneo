@@ -18,9 +18,11 @@ Official single-page product website for **Mentneo Gahana** (*Essential Smart Li
 
 ```text
 api/
-  quotes.js                       # Zero-env Vercel serverless quote cache & chgroup22@gmail.com relay
+  quotes.js                       # Zero-env Vercel serverless quote cache & email relay
 public/
   favicon.svg
+  videos/
+    gahana-brand-film.mp4         # Compressed 720p H.264 Telugu brand film
   images/
     hero-family-lights.webp
     fan-control.webp
@@ -36,7 +38,7 @@ src/
   components/
     common/
       SmartHouseScene.jsx         # GSAP-animated soft-3D cutaway Smart House
-      InteractiveHouseSim.jsx     # Soft-3D live simulation synced with Mobile App
+      HomeFloorSimulator.jsx      # Interactive 2BHK / 3BHK / 4BHK architectural simulator
       SaraGlobe.jsx               # Monochrome rotating 3D dotted globe for Sara AI
       OdometerPrice.jsx           # Indian-formatted rolling digit odometer
       GahanaGuide.jsx             # Fixed bottom-right soft-3D Mascot + speech bubble

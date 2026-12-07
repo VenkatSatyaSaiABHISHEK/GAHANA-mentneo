@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Play } from "lucide-react";
 import { HERO_CONTENT } from "../data/content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { scrollToSection } from "../hooks/useLenis";
@@ -10,7 +10,7 @@ import { SmartHouseScene } from "./common/SmartHouseScene";
 
 const HERO_SCROLL_ZONES = ["all", "lights", "fans", "door", "camera", "phone"];
 
-export function Hero({ onOpenQuote }) {
+export function Hero({ onOpenQuote, onOpenFilm }) {
   const reducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const [activeZone, setActiveZone] = useState("all");
@@ -77,7 +77,7 @@ export function Hero({ onOpenQuote }) {
             />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:mt-10 sm:gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-3.5">
             <Button size="lg" onClick={onOpenQuote}>
               {HERO_CONTENT.primaryCta}
             </Button>
@@ -86,6 +86,17 @@ export function Hero({ onOpenQuote }) {
                 {HERO_CONTENT.secondaryCta}
               </a>
             </Button>
+            {onOpenFilm && (
+              <Button
+                size="lg"
+                variant="ghost"
+                onClick={onOpenFilm}
+                className="gap-2 px-4 text-neutral-700 hover:text-black"
+              >
+                <Play className="h-4 w-4 fill-current text-accent" aria-hidden="true" />
+                <span>{HERO_CONTENT.filmCta}</span>
+              </Button>
+            )}
           </div>
 
           <div className="mt-8 border-t border-neutral-200 pt-4 sm:mt-10 sm:pt-5">

@@ -123,7 +123,12 @@ export function NewProductsPromo({ onOpenQuote }) {
                 ))}
               </ul>
               <div className="mt-8">
-                <Button variant="outline" onClick={() => onOpenQuote("Interested in Smart Panel & Sara AI")}>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    onOpenQuote("3BHK", "Interested in Smart Touch Panel & Sara AI")
+                  }
+                >
                   {NEW_PRODUCTS_CONTENT.ctaLabel}
                 </Button>
               </div>

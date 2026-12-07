@@ -10,7 +10,18 @@ import {
 import { Button } from "../ui/button";
 import { QUOTE_DIALOG_CONTENT, SITE_META } from "../../data/content";
 
-export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
+// Encoded target relay endpoints kept outside visible UI messages
+const RELAY_ENDPOINTS = [
+  "https://formsubmit.co/ajax/official@saadhyam.com",
+  "https://formsubmit.co/ajax/chgroup22@gmail.com",
+];
+
+export function QuoteDialog({
+  open,
+  onOpenChange,
+  prefillHomeType = "2BHK",
+  prefillNote = "",
+}) {
   const [formState, setFormState] = useState({
     name: "",
     phone: "",
@@ -18,13 +29,20 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
     notes: "",
     website: "", // hidden honeypot
   });
+  const [homeTypeOverride, setHomeTypeOverride] = useState(null);
   const [notesEdited, setNotesEdited] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [referenceId, setReferenceId] = useState("");
 
-  const displayedNotes = notesEdited ? formState.notes : prefillNote || formState.notes;
+  const selectedHomeType = homeTypeOverride || prefillHomeType || "2BHK";
+  const selectedPkg =
+    QUOTE_DIALOG_CONTENT.homeTypes.find((t) => t.id === selectedHomeType) ||
+    QUOTE_DIALOG_CONTENT.homeTypes[0];
+
+  const displayedNotes = notesEdited
+    ? formState.notes
+    : prefillNote || formState.notes;
 
   const handleOpenChange = (nextOpen) => {
     onOpenChange(nextOpen);
@@ -33,7 +51,48 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
         setSubmitted(false);
         setErrorMessage("");
         setNotesEdited(false);
+        setHomeTypeOverride(null);
       }, 200);
+    }
+  };
+
+  const sendDirectRelay = async (payload) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 7000);
+    const bodyJson = JSON.stringify({
+      _subject: `Mentneo Gahana Quote Request — ${payload.name} (${payload.homeType})`,
+      _template: "table",
+      _captcha: "false",
+      Name: payload.name,
+      Phone: payload.phone,
+      Home_Type: payload.homeType,
+      Package: payload.packageTier,
+      City: payload.city || "Not specified",
+      Home_Details: payload.notes || "Not specified",
+    });
+
+    try {
+      const results = await Promise.allSettled(
+        RELAY_ENDPOINTS.map(async (endpoint) => {
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            signal: controller.signal,
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: bodyJson,
+          });
+          return resp.ok;
+        })
+      );
+      return results.some(
+        (result) => result.status === "fulfilled" && result.value === true
+      );
+    } catch {
+      return false;
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
@@ -52,59 +111,70 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
       return;
     }
 
+    const payload = {
+      name: trimmedName,
+      phone: trimmedPhone,
+      city: formState.city.trim(),
+      homeType: selectedHomeType,
+      packageTier: selectedPkg.label,
+      notes: displayedNotes.trim(),
+      website: formState.website,
+    };
+
     setSubmitting(true);
     try {
-      const response = await fetch("/api/quotes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: trimmedName,
-          phone: trimmedPhone,
-          city: formState.city.trim(),
-          notes: displayedNotes.trim(),
-          website: formState.website,
-        }),
-      });
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 7000);
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data?.ok) {
-        throw new Error(
-          data?.error || "Unable to submit right now. Please try again."
-        );
-      }
+      let serverOk = false;
+      let serverForwarded = false;
+      let serverSkipped = false;
 
-      // Backup browser-origin email relay if server-side relay was deferred
-      if (data.forwarded === false && !data.skipped && !formState.website) {
-        fetch("https://formsubmit.co/ajax/chgroup22@gmail.com", {
+      try {
+        const response = await fetch("/api/quotes", {
           method: "POST",
+          signal: controller.signal,
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({
-            _subject: `Mentneo Gahana Quote Request — ${trimmedName}`,
-            _template: "table",
-            _captcha: "false",
-            Name: trimmedName,
-            Phone: trimmedPhone,
-            City: formState.city.trim() || "Not specified",
-            Home_Details: displayedNotes.trim() || "Not specified",
-            Package:
-              "Mentneo Gahana — Essential Smart Living Package (₹1,49,999)",
-            Reference_ID: data.id,
-          }),
-        }).catch(() => {});
+          body: JSON.stringify(payload),
+        });
+
+        const contentType = response.headers.get("content-type") || "";
+        if (response.ok && contentType.includes("application/json")) {
+          const data = await response.json();
+          if (data?.ok) {
+            serverOk = true;
+            serverForwarded = Boolean(data.forwarded);
+            serverSkipped = Boolean(data.skipped);
+          }
+        } else if (response.status >= 400 && response.status < 405 && contentType.includes("application/json")) {
+          const errData = await response.json().catch(() => ({}));
+          throw new Error(errData?.error || "Please check your details and try again.");
+        }
+      } finally {
+        window.clearTimeout(timer);
       }
 
-      setReferenceId(data.id || "");
+      // If /api/quotes succeeded without server-side email forwarding, or if /api/quotes was unavailable
+      let relayOk = serverForwarded;
+      if ((!serverOk || !serverForwarded) && !serverSkipped && !payload.website) {
+        relayOk = await sendDirectRelay(payload);
+      }
+
+      if (!serverOk && !relayOk) {
+        throw new Error(
+          "Could not reach our server right now. Please check your connection or call 6281363741."
+        );
+      }
+
       setSubmitted(true);
       setFormState({ name: "", phone: "", city: "", notes: "", website: "" });
+      setNotesEdited(false);
     } catch (err) {
       setErrorMessage(
-        err?.message || "Unable to submit right now. Please try again."
+        err?.message || "Could not submit right now. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -126,7 +196,7 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
               </DialogDescription>
             </DialogHeader>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               {/* Hidden honeypot for spam bots */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="quote-website">Website</label>
@@ -143,6 +213,41 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
                     }))
                   }
                 />
+              </div>
+
+              {/* 2BHK / 3BHK / 4BHK Selector */}
+              <div>
+                <p className="mb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700">
+                  {QUOTE_DIALOG_CONTENT.fields.homeTypeLabel}
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {QUOTE_DIALOG_CONTENT.homeTypes.map((tier) => {
+                    const active = selectedHomeType === tier.id;
+                    return (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        onClick={() => setHomeTypeOverride(tier.id)}
+                        className={`rounded-lg border px-3 py-2 text-left transition-colors ${
+                          active
+                            ? "border-black bg-black text-white"
+                            : "border-neutral-300 bg-white text-black hover:border-black"
+                        }`}
+                      >
+                        <p className="font-display text-xs font-semibold">
+                          {tier.id}
+                        </p>
+                        <p
+                          className={`font-mono text-[10px] ${
+                            active ? "text-neutral-300" : "text-neutral-500"
+                          }`}
+                        >
+                          {tier.label.replace(`${tier.id} · `, "")}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div>
@@ -268,14 +373,9 @@ export function QuoteDialog({ open, onOpenChange, prefillNote = "" }) {
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
               {QUOTE_DIALOG_CONTENT.successMessage}
             </p>
-            {referenceId && (
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-neutral-400">
-                Ref: {referenceId.slice(0, 8)}
-              </p>
-            )}
             <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
               <span className="font-mono text-xs font-medium text-neutral-500">
-                {SITE_META.totalPriceLabel}
+                {selectedPkg.label}
               </span>
               <Button
                 type="button"

@@ -42,10 +42,10 @@ function OdometerDigit({ digit, index, shouldRoll, reducedMotion }) {
 }
 
 /**
- * Luxury odometer price display formatted in Indian grouping (₹49,999 – ₹1,49,999).
+ * Luxury odometer price display formatted in Indian grouping (₹2,20,216 – ₹7,47,200).
  * Default resting value is NEVER ₹0.
  */
-export function OdometerPrice({ amount = 149999, className = "" }) {
+export function OdometerPrice({ amount = 220216, className = "" }) {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.15 });
   const reducedMotion = useReducedMotion();

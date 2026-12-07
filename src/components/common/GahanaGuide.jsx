@@ -9,6 +9,7 @@ const SECTION_IDS = [
   "top",
   "package",
   "features",
+  "film",
   "how-it-works",
   "app",
   "new-products",
@@ -22,7 +23,12 @@ const MASCOT_SRC = "/images/guide-wave.webp";
 
 function getPoseForSection(sectionId, bookletOpen) {
   if (bookletOpen) return "tablet";
-  if (sectionId === "package" || sectionId === "features" || sectionId === "how-it-works") {
+  if (
+    sectionId === "package" ||
+    sectionId === "features" ||
+    sectionId === "film" ||
+    sectionId === "how-it-works"
+  ) {
     return "point";
   }
   if (sectionId === "app" || sectionId === "pricing" || sectionId === "final-cta" || sectionId === "contact") {
