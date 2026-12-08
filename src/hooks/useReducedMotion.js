@@ -13,7 +13,6 @@ export function useReducedMotion() {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference = () => setPrefersReduced(mediaQuery.matches);
-    updatePreference();
     mediaQuery.addEventListener("change", updatePreference);
     return () => mediaQuery.removeEventListener("change", updatePreference);
   }, []);

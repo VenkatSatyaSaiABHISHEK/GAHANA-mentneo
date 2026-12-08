@@ -12,7 +12,7 @@ const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] transition-opacity duration-200",
+      "fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] transition-opacity duration-200",
       className
     )}
     {...props}
@@ -26,8 +26,9 @@ const DialogContent = React.forwardRef(
       <DialogOverlay />
       <DialogPrimitive.Content
         ref={ref}
+        data-lenis-prevent
         className={cn(
-          "fixed left-[50%] top-[50%] z-50 w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] border border-neutral-200 bg-white p-6 sm:p-8 shadow-2xl rounded-2xl focus:outline-none",
+          "fixed left-[50%] top-[50%] z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] overflow-y-auto rounded-lg border border-neutral-200 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(0,0,0,0.24)] focus:outline-none sm:p-8",
           className
         )}
         {...props}
@@ -35,7 +36,7 @@ const DialogContent = React.forwardRef(
         {children}
         <DialogPrimitive.Close
           aria-label="Close dialog"
-          className="absolute right-5 top-5 rounded-full p-1.5 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-black focus:outline-none focus:ring-2 focus:ring-black"
+          className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-[5px] border border-transparent text-neutral-500 transition-colors hover:border-neutral-200 hover:bg-neutral-100 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
         >
           <X className="h-4 w-4" />
         </DialogPrimitive.Close>
@@ -46,14 +47,20 @@ const DialogContent = React.forwardRef(
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({ className, ...props }) => (
-  <div className={cn("flex flex-col space-y-2 text-left", className)} {...props} />
+  <div
+    className={cn("flex flex-col space-y-2 pr-8 text-left", className)}
+    {...props}
+  />
 );
 DialogHeader.displayName = "DialogHeader";
 
 const DialogTitle = React.forwardRef(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("font-display text-2xl font-semibold tracking-tight text-black", className)}
+    className={cn(
+      "font-display text-2xl font-semibold tracking-tight text-black",
+      className
+    )}
     {...props}
   />
 ));
@@ -72,8 +79,8 @@ export {
   Dialog,
   DialogPortal,
   DialogOverlay,
-  DialogTrigger,
   DialogClose,
+  DialogTrigger,
   DialogContent,
   DialogHeader,
   DialogTitle,

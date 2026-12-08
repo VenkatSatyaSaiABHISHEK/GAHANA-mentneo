@@ -22,10 +22,18 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --surface-primary: #ffffff;
+  --surface-stone: #f7f7f5;
+  --surface-obsidian: #0c0c0e;
+  --ink-primary: #0a0a0a;
+  --accent-signal: #1e40af;
+}
+
 @layer base {
   html {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
     font-family: "Satoshi", system-ui, sans-serif;
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
@@ -34,17 +42,12 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
     overflow-x: clip;
   }
 
-  /* Modern minimal scrollbar */
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: #d4d4d8 transparent;
-  }
-
+  /* Consistent minimalist desktop scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -56,7 +59,7 @@
 
   ::-webkit-scrollbar-thumb {
     background-color: #d4d4d8;
-    border-radius: 9999px;
+    border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -76,26 +79,28 @@
   }
 }
 
-/* Fluid editorial scale helpers */
-.text-hero-display {
-  font-size: clamp(2.45rem, 7.4vw, 6.5rem);
-  line-height: 1.01;
-  letter-spacing: -0.036em;
+@layer components {
+  /* Architectural typographic hierarchy */
+  .text-hero-display {
+    font-size: clamp(2.45rem, 6.8vw, 5.75rem);
+    line-height: 1.03;
+    letter-spacing: -0.024em;
+  }
+
+  .text-section-display {
+    font-size: clamp(1.85rem, 4vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+  }
+
+  .text-closing-display {
+    font-size: clamp(2.05rem, 5.2vw, 4.65rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
 }
 
-.text-section-display {
-  font-size: clamp(1.85rem, 4.3vw, 3.65rem);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
-}
-
-.text-closing-display {
-  font-size: clamp(2.05rem, 5.6vw, 5.1rem);
-  line-height: 1.07;
-  letter-spacing: -0.035em;
-}
-
-/* Lenis smooth scroll base rules */
+/* Lenis smooth scroll rules */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -111,37 +116,4 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-/* Outlined oversized numeral styling */
-.outline-number {
-  color: transparent;
-  -webkit-text-stroke: 1.5px #000000;
-}
-
-@media (min-width: 768px) {
-  .outline-number {
-    -webkit-text-stroke: 2px #000000;
-  }
-}
-
-/* Gentle idle breathing bob for guide mascot */
-@keyframes mascotBreathing {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.02);
-  }
-}
-
-.animate-mascot-breathe {
-  animation: mascotBreathing 4.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-mascot-breathe {
-    animation: none !important;
-  }
 }

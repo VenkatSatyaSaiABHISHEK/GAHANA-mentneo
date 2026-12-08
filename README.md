@@ -36,15 +36,16 @@ src/
     useLenis.js                   # Top-of-page scroll reset, Lenis + ScrollTrigger sync
     useReducedMotion.js           # prefers-reduced-motion media query hook
   components/
+    BrandFilm.jsx                 # Obsidian cinema band with scroll autoplay & corner dock
+    NewProductsPromo.jsx          # Touch panel console & Sara voice command showcase
     common/
-      SmartHouseScene.jsx         # GSAP-animated soft-3D cutaway Smart House
-      HomeFloorSimulator.jsx      # Interactive 2BHK / 3BHK / 4BHK architectural simulator
-      SaraGlobe.jsx               # Monochrome rotating 3D dotted globe for Sara AI
-      OdometerPrice.jsx           # Indian-formatted rolling digit odometer
-      GahanaGuide.jsx             # Fixed bottom-right soft-3D Mascot + speech bubble
+      BrandMark.jsx               # Minimal architectural Mentneo Gahana mark
+      TierSelector.jsx            # Shared 2BHK / 3BHK / 4BHK package tier selector
+      SmartHouseScene.jsx         # GSAP-animated matte-3D cutaway Smart House
+      HomeFloorSimulator.jsx      # Interactive 2BHK / 3BHK / 4BHK CAD simulator
+      GahanaGuide.jsx             # Fixed bottom-right soft-3D Mascot + quick menu
       GuideBooklet.jsx            # Bottom sheet with Embla swipeable navigation cards
       QuoteDialog.jsx             # Accessible quotation inquiry modal (Radix Dialog)
-      ScrollTextReveal.jsx        # Scroll-linked word-by-word text reveal
       WordRotator.jsx             # Smooth phrase rotation with blur/slide
     ui/
       button.jsx

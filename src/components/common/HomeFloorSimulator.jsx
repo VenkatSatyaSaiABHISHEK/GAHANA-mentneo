@@ -1,260 +1,299 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { Wifi } from "lucide-react";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 const ROOM_LAYOUTS = {
   "2BHK": {
-    gridLabel: "2BHK · BASIC AUTOMATION · 2 ROOM CONTROLLERS",
+    gridLabel: "2BHK · BASIC · 2 ROOM CONTROLLERS",
     rooms: [
       {
         id: "living",
         name: "Living & Dining",
+        ctrlLabel: "RC-01",
         x: 32,
         y: 32,
         w: 368,
         h: 244,
         hasController: true,
-        ctrlX: 380,
-        ctrlY: 165,
+        ctrlX: 382,
+        ctrlY: 148,
         hasFan: true,
-        fanX: 215,
-        fanY: 145,
+        fanX: 214,
+        fanY: 142,
         lightPoints: [
-          { x: 130, y: 86 },
-          { x: 300, y: 86 },
+          { x: 126, y: 86 },
+          { x: 298, y: 86 },
         ],
         furniture: "living",
       },
       {
         id: "bed-1",
         name: "Bedroom 01",
+        ctrlLabel: "RC-02",
         x: 400,
         y: 32,
         w: 248,
         h: 204,
         hasController: true,
-        ctrlX: 416,
-        ctrlY: 120,
+        ctrlX: 414,
+        ctrlY: 112,
         hasFan: true,
-        fanX: 528,
+        fanX: 526,
         fanY: 132,
-        lightPoints: [{ x: 528, y: 74 }],
+        lightPoints: [{ x: 526, y: 74 }],
         furniture: "bed-right",
       },
       {
         id: "bed-2",
         name: "Bedroom 02",
+        ctrlLabel: "Relay CH1",
         x: 400,
         y: 236,
         w: 248,
         h: 192,
         hasController: false,
-        hasFan: false,
-        lightPoints: [{ x: 528, y: 292 }],
+        hasFan: true,
+        fanX: 526,
+        fanY: 328,
+        lightPoints: [{ x: 526, y: 274 }],
         furniture: "bed-right",
       },
       {
         id: "entry",
         name: "Kitchen & Main Entry",
+        ctrlLabel: "Relay CH2",
         x: 32,
         y: 276,
         w: 368,
         h: 152,
         hasController: false,
         hasFan: false,
-        lightPoints: [{ x: 140, y: 332 }],
+        lightPoints: [{ x: 114, y: 326 }],
         furniture: "kitchen-entry",
       },
     ],
-    doorSensors: [{ x: 324, y: 424, label: "D1" }],
-    wifiAPs: [{ x: 268, y: 200, r: 175 }],
+    interiorDoors: [
+      { x1: 400, y1: 170, x2: 400, y2: 208, arc: "M 400 170 A 38 38 0 0 1 438 208 L 400 208" },
+      { x1: 310, y1: 276, x2: 348, y2: 276, arc: "M 310 276 A 38 38 0 0 0 348 238 L 348 276" },
+      { x1: 400, y1: 280, x2: 400, y2: 318, arc: "M 400 280 A 38 38 0 0 1 438 318 L 400 318" },
+    ],
+    doorSensors: [{ x: 364, y: 424, label: "D1" }],
+    wifiAPs: [{ x: 278, y: 204, r: 195, label: "AP-01" }],
     presenceZones: [],
     curtains: [],
-    hasGateway: true,
+    gatewayPos: { x: 196, y: 294 },
+    daliPos: null,
+    touchPanelPos: null,
+    vdpPos: null,
     hasTouchPanel: false,
     hasVdp: false,
     hasDali: false,
   },
   "3BHK": {
-    gridLabel: "3BHK · MEDIUM AUTOMATION · 4 ROOM CONTROLLERS",
+    gridLabel: "3BHK · MEDIUM · 4 ROOM CONTROLLERS",
     rooms: [
       {
         id: "living",
         name: "Living & Dining",
+        ctrlLabel: "RC-01",
         x: 32,
         y: 32,
         w: 306,
         h: 238,
         hasController: true,
         ctrlX: 322,
-        ctrlY: 155,
+        ctrlY: 146,
         hasFan: true,
-        fanX: 185,
+        fanX: 184,
         fanY: 142,
         lightPoints: [
-          { x: 112, y: 82 },
-          { x: 256, y: 82 },
+          { x: 108, y: 84 },
+          { x: 256, y: 84 },
         ],
         furniture: "living",
       },
       {
         id: "bed-1",
-        name: "Master Suite",
+        name: "Master Bedroom",
+        ctrlLabel: "RC-02",
         x: 338,
         y: 32,
         w: 310,
         h: 196,
         hasController: true,
         ctrlX: 354,
-        ctrlY: 120,
+        ctrlY: 104,
         hasFan: true,
         fanX: 492,
-        fanY: 126,
-        lightPoints: [{ x: 492, y: 74 }],
+        fanY: 128,
+        lightPoints: [{ x: 492, y: 72 }],
         furniture: "bed-right",
       },
       {
         id: "bed-2",
         name: "Bedroom 02",
+        ctrlLabel: "RC-03",
         x: 338,
         y: 228,
         w: 155,
         h: 200,
         hasController: true,
         ctrlX: 352,
-        ctrlY: 305,
-        hasFan: false,
-        lightPoints: [{ x: 416, y: 282 }],
+        ctrlY: 298,
+        hasFan: true,
+        fanX: 416,
+        fanY: 324,
+        lightPoints: [{ x: 416, y: 268 }],
         furniture: "bed-compact",
       },
       {
         id: "bed-3",
         name: "Bedroom 03",
+        ctrlLabel: "RC-04",
         x: 493,
         y: 228,
         w: 155,
         h: 200,
         hasController: true,
         ctrlX: 508,
-        ctrlY: 305,
+        ctrlY: 298,
         hasFan: false,
-        lightPoints: [{ x: 572, y: 282 }],
+        lightPoints: [{ x: 570, y: 274 }],
         furniture: "bed-compact",
       },
       {
         id: "entry",
         name: "Kitchen & Entry Foyer",
+        ctrlLabel: "Relays",
         x: 32,
         y: 270,
         w: 306,
         h: 158,
         hasController: false,
         hasFan: false,
-        lightPoints: [{ x: 145, y: 332 }],
+        lightPoints: [{ x: 112, y: 324 }],
         furniture: "kitchen-entry",
       },
     ],
+    interiorDoors: [
+      { x1: 338, y1: 168, x2: 338, y2: 204, arc: "M 338 168 A 36 36 0 0 1 374 204 L 338 204" },
+      { x1: 258, y1: 270, x2: 296, y2: 270, arc: "M 258 270 A 38 38 0 0 0 296 232 L 296 270" },
+      { x1: 338, y1: 352, x2: 338, y2: 388, arc: "M 338 352 A 36 36 0 0 1 374 388 L 338 388" },
+      { x1: 493, y1: 244, x2: 493, y2: 280, arc: "M 493 244 A 36 36 0 0 1 529 280 L 493 280" },
+    ],
     doorSensors: [
-      { x: 264, y: 424, label: "D1" },
-      { x: 338, y: 184, label: "D2" },
+      { x: 304, y: 424, label: "D1" },
+      { x: 338, y: 170, label: "D2" },
     ],
     wifiAPs: [
-      { x: 190, y: 170, r: 145 },
-      { x: 495, y: 215, r: 155 },
+      { x: 184, y: 206, r: 165, label: "AP-01" },
+      { x: 492, y: 222, r: 175, label: "AP-02" },
     ],
     presenceZones: [
-      { x: 185, y: 150, label: "P1" },
-      { x: 492, y: 132, label: "P2" },
+      { x: 64, y: 196, label: "P1" },
+      { x: 376, y: 178, label: "P2" },
     ],
-    curtains: [{ x: 446, y: 34, w: 120, label: "Curtain 01" }],
-    hasGateway: true,
+    curtains: [{ x: 438, y: 32, w: 124, label: "Curtain 01" }],
+    gatewayPos: { x: 176, y: 292 },
+    daliPos: null,
+    touchPanelPos: { x: 202, y: 265 },
+    vdpPos: { x: 312, y: 420 },
     hasTouchPanel: true,
     hasVdp: true,
     hasDali: false,
   },
   "4BHK": {
-    gridLabel: "4BHK · HIGH-END AUTOMATION · 6 ROOM CONTROLLERS",
+    gridLabel: "4BHK · HIGH-END · 6 ROOM CONTROLLERS",
     rooms: [
       {
         id: "living",
         name: "Grand Living",
+        ctrlLabel: "RC-01",
         x: 32,
         y: 32,
         w: 272,
         h: 236,
         hasController: true,
         ctrlX: 288,
-        ctrlY: 148,
+        ctrlY: 138,
         hasFan: true,
         fanX: 168,
         fanY: 142,
         lightPoints: [
-          { x: 96, y: 80 },
-          { x: 236, y: 80 },
+          { x: 96, y: 82 },
+          { x: 236, y: 82 },
         ],
         furniture: "living",
       },
       {
         id: "bed-1",
-        name: "Master Suite",
+        name: "Master Bedroom",
+        ctrlLabel: "RC-02",
         x: 304,
         y: 32,
         w: 174,
         h: 198,
         hasController: true,
         ctrlX: 318,
-        ctrlY: 122,
+        ctrlY: 110,
         hasFan: true,
         fanX: 392,
-        fanY: 128,
+        fanY: 130,
         lightPoints: [{ x: 392, y: 74 }],
         furniture: "bed-compact",
       },
       {
         id: "bed-2",
-        name: "Guest Suite",
+        name: "Bedroom 02",
+        ctrlLabel: "RC-03",
         x: 478,
         y: 32,
         w: 170,
         h: 198,
         hasController: true,
         ctrlX: 492,
-        ctrlY: 122,
-        hasFan: false,
+        ctrlY: 110,
+        hasFan: true,
+        fanX: 564,
+        fanY: 130,
         lightPoints: [{ x: 564, y: 74 }],
         furniture: "bed-compact",
       },
       {
         id: "bed-3",
         name: "Bedroom 03",
+        ctrlLabel: "RC-04",
         x: 304,
         y: 230,
         w: 174,
         h: 198,
         hasController: true,
         ctrlX: 318,
-        ctrlY: 310,
+        ctrlY: 298,
         hasFan: false,
-        lightPoints: [{ x: 392, y: 284 }],
+        lightPoints: [{ x: 392, y: 276 }],
         furniture: "bed-compact",
       },
       {
         id: "bed-4",
         name: "Bedroom 04",
+        ctrlLabel: "RC-05",
         x: 478,
         y: 230,
         w: 170,
         h: 198,
         hasController: true,
         ctrlX: 492,
-        ctrlY: 310,
+        ctrlY: 298,
         hasFan: false,
-        lightPoints: [{ x: 564, y: 284 }],
+        lightPoints: [{ x: 564, y: 276 }],
         furniture: "bed-compact",
       },
       {
         id: "entry",
         name: "Kitchen & Foyer",
+        ctrlLabel: "RC-06",
         x: 32,
         y: 268,
         w: 272,
@@ -263,32 +302,42 @@ const ROOM_LAYOUTS = {
         ctrlX: 288,
         ctrlY: 344,
         hasFan: false,
-        lightPoints: [{ x: 132, y: 332 }],
+        lightPoints: [{ x: 102, y: 324 }],
         furniture: "kitchen-entry",
       },
     ],
+    interiorDoors: [
+      { x1: 304, y1: 168, x2: 304, y2: 202, arc: "M 304 168 A 34 34 0 0 1 338 202 L 304 202" },
+      { x1: 478, y1: 168, x2: 478, y2: 202, arc: "M 478 168 A 34 34 0 0 1 512 202 L 478 202" },
+      { x1: 230, y1: 268, x2: 266, y2: 268, arc: "M 230 268 A 36 36 0 0 0 266 232 L 266 268" },
+      { x1: 304, y1: 356, x2: 304, y2: 390, arc: "M 304 356 A 34 34 0 0 1 338 390 L 304 390" },
+      { x1: 478, y1: 356, x2: 478, y2: 390, arc: "M 478 356 A 34 34 0 0 1 512 390 L 478 390" },
+    ],
     doorSensors: [
-      { x: 232, y: 424, label: "D1" },
-      { x: 304, y: 184, label: "D2" },
-      { x: 478, y: 184, label: "D3" },
-      { x: 478, y: 382, label: "D4" },
+      { x: 268, y: 424, label: "D1" },
+      { x: 304, y: 170, label: "D2" },
+      { x: 478, y: 170, label: "D3" },
+      { x: 478, y: 358, label: "D4" },
     ],
     wifiAPs: [
-      { x: 155, y: 155, r: 130 },
-      { x: 395, y: 130, r: 125 },
-      { x: 540, y: 310, r: 130 },
+      { x: 158, y: 196, r: 145, label: "AP-01" },
+      { x: 394, y: 155, r: 140, label: "AP-02" },
+      { x: 548, y: 304, r: 145, label: "AP-03" },
     ],
     presenceZones: [
-      { x: 168, y: 150, label: "P1" },
-      { x: 392, y: 130, label: "P2" },
-      { x: 564, y: 130, label: "P3" },
-      { x: 392, y: 330, label: "P4" },
+      { x: 64, y: 192, label: "P1" },
+      { x: 334, y: 186, label: "P2" },
+      { x: 510, y: 186, label: "P3" },
+      { x: 334, y: 330, label: "P4" },
     ],
     curtains: [
-      { x: 105, y: 34, w: 124, label: "Curtain 01" },
-      { x: 336, y: 34, w: 112, label: "Curtain 02" },
+      { x: 102, y: 32, w: 124, label: "Curtain 01" },
+      { x: 336, y: 32, w: 110, label: "Curtain 02" },
     ],
-    hasGateway: true,
+    gatewayPos: { x: 158, y: 288 },
+    daliPos: { x: 230, y: 288 },
+    touchPanelPos: { x: 172, y: 263 },
+    vdpPos: { x: 276, y: 420 },
     hasTouchPanel: true,
     hasVdp: true,
     hasDali: true,
@@ -298,45 +347,39 @@ const ROOM_LAYOUTS = {
 function RoomFurniture({ type, x, y, w, h }) {
   if (type === "living") {
     return (
-      <g stroke="#D4D4D8" strokeWidth="1.2" fill="#FFFFFF">
-        {/* Minimalist L-Sofa & Coffee Table */}
-        <rect x={x + 28} y={y + h - 78} width={w * 0.48} height={36} rx="4" />
-        <rect x={x + 34} y={y + h - 72} width={w * 0.42} height={22} rx="2" fill="#F4F4F5" />
-        <rect x={x + 48} y={y + h - 118} width={w * 0.28} height={24} rx="3" />
-        {/* Dining Table Silhouette */}
-        <rect x={x + w - 92} y={y + h - 84} width={60} height={42} rx="4" />
+      <g stroke="#CBD5E1" strokeWidth="1.2" fill="#FFFFFF">
+        <rect x={x + 26} y={y + h - 54} width={Math.min(130, w * 0.45)} height={34} rx="4" />
+        <rect x={x + 34} y={y + h - 46} width={Math.min(114, w * 0.39)} height={20} rx="2" fill="#F8FAFC" />
+        <rect x={x + 48} y={y + h - 78} width={Math.min(82, w * 0.28)} height={16} rx="2" />
       </g>
     );
   }
-  if (type === "bed-right") {
+  if (type === "bed-right" || type === "bed-compact") {
+    const bedW = type === "bed-compact" ? 76 : 96;
+    const bedH = type === "bed-compact" ? 58 : 74;
+    const bx = x + w - bedW - 18;
+    const by = y + h - bedH - 18;
     return (
-      <g stroke="#D4D4D8" strokeWidth="1.2" fill="#FFFFFF">
-        <rect x={x + w - 118} y={y + h - 98} width={92} height={74} rx="5" />
-        <rect x={x + w - 42} y={y + h - 90} width={12} height={58} rx="2" fill="#F4F4F5" />
-        <rect x={x + w - 108} y={y + h - 88} width={52} height={54} rx="3" fill="#FAFAFA" />
-      </g>
-    );
-  }
-  if (type === "bed-compact") {
-    return (
-      <g stroke="#D4D4D8" strokeWidth="1.2" fill="#FFFFFF">
-        <rect x={x + 28} y={y + h - 84} width={w - 56} height={62} rx="4" />
-        <rect x={x + 34} y={y + h - 78} width={w - 68} height={20} rx="2" fill="#F4F4F5" />
+      <g stroke="#CBD5E1" strokeWidth="1.2" fill="#FFFFFF">
+        <rect x={bx} y={by} width={bedW} height={bedH} rx="3" />
+        <rect x={bx + 8} y={by + 6} width={bedW / 2 - 12} height={14} rx="2" fill="#F8FAFC" />
+        <rect x={bx + bedW / 2 + 4} y={by + 6} width={bedW / 2 - 12} height={14} rx="2" fill="#F8FAFC" />
       </g>
     );
   }
   if (type === "kitchen-entry") {
     return (
-      <g stroke="#D4D4D8" strokeWidth="1.2" fill="#FFFFFF">
-        {/* Counter */}
-        <rect x={x + 18} y={y + h - 42} width={118} height={28} rx="3" fill="#F4F4F5" />
-        <circle cx={x + 46} cy={y + h - 28} r="5" />
-        <circle cx={x + 68} cy={y + h - 28} r="5" />
-        {/* CAD 90-degree Door Swing Arc at Entry */}
+      <g stroke="#CBD5E1" strokeWidth="1.2" fill="#FFFFFF">
+        <rect x={x + 14} y={y + h - 42} width={108} height={28} rx="2" fill="#F4F4F5" />
+        <circle cx={x + 40} cy={y + h - 28} r="5" />
+        <circle cx={x + 62} cy={y + h - 28} r="5" />
+        {/* Main Entrance CAD Door Opening & 90-degree Swing Arc */}
+        <line x1={x + w - 82} y1={y + h} x2={x + w - 38} y2={y + h} stroke="#FAFAFA" strokeWidth="4" />
         <path
-          d={`M ${x + w - 122} ${y + h} A 44 44 0 0 1 ${x + w - 78} ${y + h - 44} L ${x + w - 78} ${y + h}`}
+          d={`M ${x + w - 82} ${y + h} A 44 44 0 0 1 ${x + w - 38} ${y + h - 44} L ${x + w - 38} ${y + h}`}
           fill="none"
-          stroke="#CBD5E1"
+          stroke="#94A3B8"
+          strokeWidth="1.2"
           strokeDasharray="3 3"
         />
       </g>
@@ -346,159 +389,162 @@ function RoomFurniture({ type, x, y, w, h }) {
 }
 
 /**
- * Architectural Blueprint Simulator dynamically adapting across 2BHK (Basic),
- * 3BHK (Medium), and 4BHK (High-End) smart home hardware configurations.
+ * Architectural CAD Blueprint Simulator dynamically adapting across
+ * 2BHK (Basic), 3BHK (Medium), and 4BHK (High-End) smart home configurations.
  */
 export function HomeFloorSimulator({
   homeType = "2BHK",
   roomLights,
   dimmingLevel = 100,
-  fanOn,
+  fanSpeed = 3,
   curtainOpenPct = 50,
   presenceActive = false,
   doorOpen = false,
   showWifiMesh = false,
+  onToggleWifiMesh,
   vdpRinging = false,
   onToggleRoomLight,
 }) {
   const reducedMotion = useReducedMotion();
-  const fanRefs = useRef([]);
+  const svgRef = useRef(null);
   const layout = ROOM_LAYOUTS[homeType] || ROOM_LAYOUTS["2BHK"];
 
   useEffect(() => {
-    const activeRefs = fanRefs.current.filter(Boolean);
-    if (reducedMotion || !fanOn) {
+    const activeRefs = svgRef.current
+      ? Array.from(svgRef.current.querySelectorAll("[data-fan-rotor]"))
+      : [];
+    if (reducedMotion || fanSpeed === 0) {
       activeRefs.forEach((el) => gsap.killTweensOf(el));
       return undefined;
     }
+    const duration = Math.max(0.35, 1.8 - fanSpeed * 0.25);
     const tweens = activeRefs.map((el) =>
       gsap.to(el, {
         rotation: "+=360",
-        duration: 1.2,
+        duration,
         repeat: -1,
         ease: "none",
       })
     );
     return () => tweens.forEach((t) => t.kill());
-  }, [fanOn, homeType, reducedMotion]);
+  }, [fanSpeed, homeType, reducedMotion]);
 
   const effectiveDimOpacity = layout.hasDali
-    ? Math.max(0.14, dimmingLevel / 100)
-    : 0.9;
+    ? Math.max(0.16, dimmingLevel / 100)
+    : 0.92;
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.08)]">
-      {/* Architectural Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
+    <div className="rounded-lg border border-neutral-200 bg-white p-4 sm:p-6">
+      {/* Header + Blueprint Layer Controls */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-3.5">
         <div>
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+          <p className="font-mono text-[11px] font-medium tabular-nums text-neutral-500">
             {layout.gridLabel}
           </p>
-          <p className="font-display text-base font-semibold text-black sm:text-lg">
-            Interactive Architectural Floorplan
+          <p className="font-display text-base font-medium text-black sm:text-lg">
+            Sample Architectural Floorplan
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-black">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Tap Rooms to Toggle
-        </span>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={showWifiMesh}
+            onClick={onToggleWifiMesh}
+            className={`inline-flex items-center gap-1.5 rounded-[5px] border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black ${
+              showWifiMesh
+                ? "border-neutral-950 bg-neutral-950 text-white"
+                : "border-neutral-300 bg-white text-neutral-700 hover:border-neutral-950 hover:text-black"
+            }`}
+          >
+            <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>WiFi Layer ({layout.wifiAPs.length} AP)</span>
+          </button>
+        </div>
       </div>
 
-      {/* Crisp Blueprint SVG Canvas */}
-      <div className="relative aspect-[17/11.5] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-[#FAFAFA]">
+      {/* Crisp Blueprint CAD Viewport */}
+      <div className="relative aspect-[17/11.5] w-full overflow-hidden rounded-[6px] border border-neutral-200 bg-[#FAFAFA]">
         <svg
+          ref={svgRef}
           viewBox="0 0 680 460"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label={`${homeType} architectural smart home floorplan simulator`}
+          aria-label={`${homeType} interactive floorplan`}
           className="h-full w-full select-none"
         >
           <defs>
-            <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F1F3" strokeWidth="0.8" />
+            <pattern id="cadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#EFEFEF" strokeWidth="1" />
             </pattern>
-            <radialGradient id="roomLampGlow">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.22" />
-              <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <clipPath id="houseEnvelope">
+              <rect x="32" y="32" width="616" height="396" rx="2" />
+            </clipPath>
+            <radialGradient id="warmLampPool" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.65" />
+              <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Subtle Architectural Grid */}
-          <rect width="680" height="460" fill="url(#bpGrid)" />
+          <rect width="680" height="460" fill="url(#cadGrid)" />
 
-          {/* Outer Thick Architectural Wall Footprint */}
+          {/* Structural Perimeter Envelope */}
           <rect
-            x="28"
-            y="28"
-            width="624"
-            height="404"
-            fill="#FFFFFF"
+            x="32"
+            y="32"
+            width="616"
+            height="396"
             stroke="#111111"
-            strokeWidth="4"
+            strokeWidth="2.8"
+            fill="#FFFFFF"
           />
 
-          {/* Render Rooms */}
-          {layout.rooms.map((room, rIdx) => {
-            const isLit = Boolean(roomLights[room.id] ?? true);
+          {/* Interactive Rooms */}
+          {layout.rooms.map((room) => {
+            const isLit = Boolean(roomLights[room.id]);
+            const fanCenterX = room.fanX ?? room.x + room.w / 2;
+            const fanCenterY = room.fanY ?? room.y + room.h / 2;
+
             return (
               <g
                 key={room.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isLit}
+                aria-label={`Toggle ${room.name} lighting (${isLit ? "On" : "Off"})`}
                 onClick={() => onToggleRoomLight(room.id)}
-                className="cursor-pointer"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onToggleRoomLight(room.id);
+                  }
+                }}
+                className="cursor-pointer focus-visible:outline-none"
               >
                 <rect
                   x={room.x}
                   y={room.y}
                   width={room.w}
                   height={room.h}
-                  fill="#FFFFFF"
-                  stroke="#18181B"
-                  strokeWidth="2"
+                  fill={isLit ? "#FFFBEB" : "#FFFFFF"}
+                  fillOpacity={isLit ? Math.max(0.4, effectiveDimOpacity * 0.9) : 1}
+                  stroke="#27272A"
+                  strokeWidth="1.5"
                 />
 
-                {/* Soft Lighting Wash */}
-                {isLit && (
-                  <rect
-                    x={room.x + 2}
-                    y={room.y + 2}
-                    width={room.w - 4}
-                    height={room.h - 4}
-                    fill="#FEFCE8"
-                    opacity={effectiveDimOpacity * 0.65}
-                  />
-                )}
+                <RoomFurniture type={room.furniture} x={room.x} y={room.y} w={room.w} h={room.h} />
 
-                <RoomFurniture
-                  type={room.furniture}
-                  x={room.x}
-                  y={room.y}
-                  w={room.w}
-                  h={room.h}
-                />
-
-                {/* Room Name Label */}
-                <text
-                  x={room.x + 12}
-                  y={room.y + 22}
-                  fill={isLit ? "#000000" : "#71717A"}
-                  fontSize="10.5"
-                  fontFamily="JetBrains Mono, monospace"
-                  fontWeight="600"
-                >
-                  {room.name.toUpperCase()}
-                </text>
-
-                {/* Light Points */}
+                {/* Warm Recessed Luminaires */}
                 {room.lightPoints.map((lp, lIdx) => (
                   <g key={lIdx}>
                     {isLit && (
                       <circle
                         cx={lp.x}
                         cy={lp.y}
-                        r="48"
-                        fill="url(#roomLampGlow)"
+                        r={layout.hasDali ? 18 + dimmingLevel * 0.24 : 34}
+                        fill="url(#warmLampPool)"
                         opacity={effectiveDimOpacity}
                       />
                     )}
@@ -506,49 +552,47 @@ export function HomeFloorSimulator({
                       cx={lp.x}
                       cy={lp.y}
                       r="5.5"
-                      fill={isLit ? "#2563EB" : "#E4E4E7"}
+                      fill={isLit ? "#F59E0B" : "#E5E7EB"}
                       stroke="#111111"
                       strokeWidth="1.2"
+                    />
+                    <path
+                      d={`M ${lp.x - 3} ${lp.y - 3} L ${lp.x + 3} ${lp.y + 3} M ${lp.x + 3} ${lp.y - 3} L ${lp.x - 3} ${lp.y + 3}`}
+                      stroke={isLit ? "#111111" : "#6B7280"}
+                      strokeWidth="0.9"
                     />
                   </g>
                 ))}
 
-                {/* Ceiling Fan (where mounted) */}
+                {/* Architectural 3-Blade Ceiling Fan CAD Symbol */}
                 {room.hasFan && (
                   <g>
+                    <circle
+                      cx={fanCenterX}
+                      cy={fanCenterY}
+                      r="19"
+                      fill="none"
+                      stroke="#E5E7EB"
+                      strokeDasharray="3 3"
+                    />
                     <g
-                      ref={(el) => {
-                        fanRefs.current[rIdx] = el;
-                      }}
-                      style={{ transformOrigin: `${room.fanX}px ${room.fanY}px` }}
+                      data-fan-rotor
+                      style={{ transformOrigin: `${fanCenterX}px ${fanCenterY}px` }}
                     >
-                      <line
-                        x1={room.fanX - 18}
-                        y1={room.fanY}
-                        x2={room.fanX + 18}
-                        y2={room.fanY}
-                        stroke="#71717A"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
+                      <path
+                        d={`M ${fanCenterX} ${fanCenterY} L ${fanCenterX - 2.5} ${fanCenterY - 17} Q ${fanCenterX} ${fanCenterY - 19} ${fanCenterX + 2.5} ${fanCenterY - 17} Z`}
+                        fill={fanSpeed > 0 ? "#171717" : "#9CA3AF"}
                       />
-                      <line
-                        x1={room.fanX}
-                        y1={room.fanY - 18}
-                        x2={room.fanX}
-                        y2={room.fanY + 18}
-                        stroke="#71717A"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
+                      <path
+                        d={`M ${fanCenterX} ${fanCenterY} L ${fanCenterX + 15.5} ${fanCenterY + 6.5} Q ${fanCenterX + 14.5} ${fanCenterY + 10.5} ${fanCenterX + 11.5} ${fanCenterY + 10} Z`}
+                        fill={fanSpeed > 0 ? "#171717" : "#9CA3AF"}
+                      />
+                      <path
+                        d={`M ${fanCenterX} ${fanCenterY} L ${fanCenterX - 15.5} ${fanCenterY + 6.5} Q ${fanCenterX - 14.5} ${fanCenterY + 10.5} ${fanCenterX - 11.5} ${fanCenterY + 10} Z`}
+                        fill={fanSpeed > 0 ? "#171717" : "#9CA3AF"}
                       />
                     </g>
-                    <circle
-                      cx={room.fanX}
-                      cy={room.fanY}
-                      r="4"
-                      fill={fanOn ? "#2563EB" : "#FFFFFF"}
-                      stroke="#111111"
-                      strokeWidth="1.4"
-                    />
+                    <circle cx={fanCenterX} cy={fanCenterY} r="3.5" fill="#111111" />
                   </g>
                 )}
 
@@ -560,73 +604,123 @@ export function HomeFloorSimulator({
                       y={room.ctrlY - 6}
                       width="12"
                       height="12"
-                      rx="2.5"
+                      rx="2"
                       fill="#111111"
                     />
-                    <circle cx={room.ctrlX} cy={room.ctrlY} r="2.2" fill="#2563EB" />
+                    <rect
+                      x={room.ctrlX - 2.5}
+                      y={room.ctrlY - 2.5}
+                      width="5"
+                      height="5"
+                      rx="1"
+                      fill={isLit ? "#F59E0B" : "#71717A"}
+                    />
                   </g>
                 )}
+
+                {/* Room Label & Controller Designation */}
+                <text
+                  x={room.x + 12}
+                  y={room.y + 20}
+                  fill="#111111"
+                  fontSize="9.5"
+                  fontFamily="JetBrains Mono, monospace"
+                  fontWeight="600"
+                >
+                  {room.name.toUpperCase()}
+                </text>
+                <text
+                  x={room.x + 12}
+                  y={room.y + 32}
+                  fill="#6B7280"
+                  fontSize="8"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {room.ctrlLabel} · {isLit ? (layout.hasDali ? `${dimmingLevel}%` : "ON") : "OFF"}
+                </text>
               </g>
             );
           })}
 
-          {/* Motorized Curtain Tracks (Medium & High-End) */}
-          {layout.curtains.map((c, idx) => {
-            const halfW = c.w / 2;
-            const fabricWidth = Math.max(8, halfW * (1 - curtainOpenPct / 100));
-            return (
-              <g key={idx}>
-                <line x1={c.x} y1={c.y} x2={c.x + c.w} y2={c.y} stroke="#111111" strokeWidth="2.5" />
-                {/* Left & Right Motorized Curtain Fabrics */}
-                <rect
-                  x={c.x}
-                  y={c.y - 3}
-                  width={fabricWidth}
-                  height="8"
-                  rx="2"
-                  fill="#2563EB"
-                  style={{ transition: "width 400ms ease" }}
-                />
-                <rect
-                  x={c.x + c.w - fabricWidth}
-                  y={c.y - 3}
-                  width={fabricWidth}
-                  height="8"
-                  rx="2"
-                  fill="#2563EB"
-                  style={{ transition: "all 400ms ease" }}
-                />
-              </g>
-            );
-          })}
-
-          {/* Presence Sensor Radar Zones (Medium & High-End) */}
-          {layout.presenceZones.map((pz, idx) => (
+          {/* Interior Doorway Swings Connecting Rooms */}
+          {layout.interiorDoors.map((d, idx) => (
             <g key={idx}>
-              {presenceActive && (
-                <circle
-                  cx={pz.x}
-                  cy={pz.y}
-                  r="34"
-                  fill="#2563EB"
-                  opacity="0.1"
-                  stroke="#2563EB"
-                  strokeWidth="1"
-                  strokeDasharray="3 3"
-                />
-              )}
-              <circle
-                cx={pz.x}
-                cy={pz.y}
-                r="5"
-                fill={presenceActive ? "#2563EB" : "#FFFFFF"}
-                stroke="#111111"
-                strokeWidth="1.2"
+              <line x1={d.x1} y1={d.y1} x2={d.x2} y2={d.y2} stroke="#FFFFFF" strokeWidth="3.5" />
+              <path
+                d={d.arc}
+                fill="none"
+                stroke="#94A3B8"
+                strokeWidth="1.1"
+                strokeDasharray="3 3"
               />
             </g>
           ))}
 
-          {/* Smart Door Sensors (1 / 2 / 4) */}
+          {/* Glazed Window Frames & Motorized Curtains (Medium & High-End) */}
+          {layout.curtains.map((c, idx) => {
+            const visibleTrackW = Math.max(12, ((100 - curtainOpenPct) / 100) * (c.w / 2));
+            return (
+              <g key={idx}>
+                <line x1={c.x} y1={c.y} x2={c.x + c.w} y2={c.y} stroke="#FFFFFF" strokeWidth="4" />
+                <line x1={c.x} y1={c.y - 1.5} x2={c.x + c.w} y2={c.y - 1.5} stroke="#111111" strokeWidth="1.2" />
+                <line x1={c.x} y1={c.y + 1.5} x2={c.x + c.w} y2={c.y + 1.5} stroke="#111111" strokeWidth="1.2" />
+                <rect x={c.x + 2} y={c.y + 3} width={visibleTrackW} height="5" rx="1" fill="#1E40AF" />
+                <rect
+                  x={c.x + c.w - visibleTrackW - 2}
+                  y={c.y + 3}
+                  width={visibleTrackW}
+                  height="5"
+                  rx="1"
+                  fill="#1E40AF"
+                />
+                <text
+                  x={c.x + c.w / 2}
+                  y={c.y + 18}
+                  textAnchor="middle"
+                  fill="#475569"
+                  fontSize="7.5"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  {c.label} ({curtainOpenPct}%)
+                </text>
+              </g>
+            );
+          })}
+
+          {/* mmWave Presence Sensors (Positioned Clear of Ceiling Fan Blades) */}
+          {layout.presenceZones.map((pz, idx) => (
+            <g key={idx}>
+              <circle
+                cx={pz.x}
+                cy={pz.y}
+                r={presenceActive ? "22" : "12"}
+                fill="#1E40AF"
+                opacity={presenceActive ? "0.1" : "0.04"}
+                stroke="#1E40AF"
+                strokeWidth="1"
+                strokeDasharray="3 3"
+              />
+              <circle
+                cx={pz.x}
+                cy={pz.y}
+                r="4.5"
+                fill={presenceActive ? "#1E40AF" : "#FFFFFF"}
+                stroke="#111111"
+                strokeWidth="1.2"
+              />
+              <text
+                x={pz.x + 8}
+                y={pz.y + 3}
+                fill="#334155"
+                fontSize="7.5"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                {pz.label}
+              </text>
+            </g>
+          ))}
+
+          {/* Smart Door Contact Sensors */}
           {layout.doorSensors.map((ds, idx) => (
             <g key={idx}>
               <rect
@@ -634,130 +728,238 @@ export function HomeFloorSimulator({
                 y={ds.y - 5}
                 width="10"
                 height="10"
-                rx="2"
-                fill={doorOpen ? "#2563EB" : "#FFFFFF"}
+                rx="1.5"
+                fill={doorOpen ? "#1E40AF" : "#FFFFFF"}
                 stroke="#111111"
                 strokeWidth="1.4"
               />
+              <text
+                x={ds.x}
+                y={ds.y - 9}
+                textAnchor="middle"
+                fill="#475569"
+                fontSize="7"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                {ds.label}
+              </text>
             </g>
           ))}
 
-          {/* Central Gateway + PoE Switch + Central Power Hub */}
+          {/* Isolated ELV Utility Cabinet (Clear of Kitchen Stove Counter) */}
           <g>
-            <rect x="44" y="388" width="54" height="28" rx="4" fill="#111111" />
-            <text x="71" y="405" textAnchor="middle" fill="#FFFFFF" fontSize="8" fontFamily="JetBrains Mono, monospace">
+            <rect
+              x={layout.gatewayPos.x}
+              y={layout.gatewayPos.y}
+              width="66"
+              height="28"
+              rx="2.5"
+              fill="#111111"
+            />
+            <text
+              x={layout.gatewayPos.x + 33}
+              y={layout.gatewayPos.y + 17}
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize="8"
+              fontFamily="JetBrains Mono, monospace"
+            >
               GATEWAY
             </text>
-            <circle cx="52" cy="396" r="2" fill="#2563EB" />
           </g>
 
-          {/* Smart Touch Control Panel (Medium & High-End) */}
-          {layout.hasTouchPanel && (
-            <g>
-              <rect x="234" y="256" width="30" height="10" rx="2" fill="#111111" />
-              <rect x="238" y="258" width="22" height="6" rx="1" fill="#2563EB" />
-            </g>
-          )}
-
-          {/* Video Door Phone at Entry (Medium & High-End) */}
-          {layout.hasVdp && (
+          {/* High-End DALI Dimming Gateway inside Utility Bay */}
+          {layout.hasDali && layout.daliPos && (
             <g>
               <rect
-                x="284"
-                y="420"
-                width="18"
-                height="14"
-                rx="3"
-                fill={vdpRinging ? "#2563EB" : "#111111"}
+                x={layout.daliPos.x}
+                y={layout.daliPos.y}
+                width="48"
+                height="28"
+                rx="2.5"
+                fill="#F4F4F5"
+                stroke="#111111"
+                strokeWidth="1.4"
               />
-              {vdpRinging && (
-                <circle
-                  cx="293"
-                  cy="427"
-                  r="18"
-                  stroke="#2563EB"
-                  strokeWidth="1.4"
-                  opacity="0.55"
-                />
-              )}
-            </g>
-          )}
-
-          {/* Wi-Fi Access Point Mesh Coverage Rings (1 / 2 / 3) */}
-          {layout.wifiAPs.map((ap, idx) => (
-            <g key={idx}>
-              {showWifiMesh && (
-                <>
-                  <circle
-                    cx={ap.x}
-                    cy={ap.y}
-                    r={ap.r}
-                    fill="#2563EB"
-                    opacity="0.05"
-                    stroke="#2563EB"
-                    strokeWidth="1"
-                    strokeDasharray="4 4"
-                  />
-                  <circle
-                    cx={ap.x}
-                    cy={ap.y}
-                    r={ap.r * 0.52}
-                    fill="none"
-                    stroke="#2563EB"
-                    strokeWidth="0.9"
-                    opacity="0.35"
-                  />
-                </>
-              )}
-              <circle cx={ap.x} cy={ap.y} r="4.5" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.6" />
-            </g>
-          ))}
-
-          {/* DALI Gateway Badge (High-End only) */}
-          {layout.hasDali && (
-            <g>
-              <rect x="106" y="388" width="46" height="28" rx="4" fill="#F4F4F5" stroke="#111111" strokeWidth="1.4" />
-              <text x="129" y="405" textAnchor="middle" fill="#111111" fontSize="8" fontFamily="JetBrains Mono, monospace" fontWeight="600">
+              <text
+                x={layout.daliPos.x + 24}
+                y={layout.daliPos.y + 17}
+                textAnchor="middle"
+                fill="#111111"
+                fontSize="8"
+                fontFamily="JetBrains Mono, monospace"
+                fontWeight="600"
+              >
                 DALI
               </text>
             </g>
           )}
-        </svg>
 
-        {/* Live Video Door Phone Notification Toast */}
-        {layout.hasVdp && vdpRinging && (
-          <div className="absolute bottom-4 right-4 z-20 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white/95 p-3 shadow-xl backdrop-blur-sm">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent animate-pulse" />
-            <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-black">
-                Video Door Phone · Incoming Call
-              </p>
-              <p className="text-xs text-neutral-600">
-                Front entrance live feed active
-              </p>
-            </div>
-          </div>
-        )}
+          {/* Wall-Mounted Smart Touch Panel (Medium & High-End) */}
+          {layout.hasTouchPanel && layout.touchPanelPos && (
+            <g>
+              <rect
+                x={layout.touchPanelPos.x}
+                y={layout.touchPanelPos.y}
+                width="34"
+                height="10"
+                rx="2"
+                fill="#111111"
+              />
+              <rect
+                x={layout.touchPanelPos.x + 4}
+                y={layout.touchPanelPos.y + 2}
+                width="26"
+                height="6"
+                rx="1"
+                fill="#1E40AF"
+              />
+              <text
+                x={layout.touchPanelPos.x + 17}
+                y={layout.touchPanelPos.y - 5}
+                textAnchor="middle"
+                fill="#334155"
+                fontSize="7"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                TP-01
+              </text>
+            </g>
+          )}
+
+          {/* Entry Video Door Phone Unit (Aligned to Entry Door Jamb) */}
+          {layout.hasVdp && layout.vdpPos && (
+            <g>
+              <rect
+                x={layout.vdpPos.x}
+                y={layout.vdpPos.y}
+                width="18"
+                height="14"
+                rx="2"
+                fill={vdpRinging ? "#1E40AF" : "#111111"}
+              />
+              {vdpRinging && (
+                <circle
+                  cx={layout.vdpPos.x + 9}
+                  cy={layout.vdpPos.y + 7}
+                  r="16"
+                  stroke="#1E40AF"
+                  strokeWidth="1.4"
+                  opacity="0.55"
+                />
+              )}
+              <text
+                x={layout.vdpPos.x + 9}
+                y={layout.vdpPos.y + 23}
+                textAnchor="middle"
+                fill="#334155"
+                fontSize="7"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                VDP
+              </text>
+            </g>
+          )}
+
+          {/* Clipped WiFi AP Coverage Rings Inside Building Perimeter */}
+          <g clipPath="url(#houseEnvelope)">
+            {layout.wifiAPs.map((ap, idx) => (
+              <g key={idx}>
+                {showWifiMesh && (
+                  <>
+                    <circle
+                      cx={ap.x}
+                      cy={ap.y}
+                      r={ap.r}
+                      fill="#1E40AF"
+                      opacity="0.06"
+                      stroke="#1E40AF"
+                      strokeWidth="1"
+                      strokeDasharray="4 4"
+                    />
+                    <circle
+                      cx={ap.x}
+                      cy={ap.y}
+                      r={ap.r * 0.52}
+                      fill="none"
+                      stroke="#1E40AF"
+                      strokeWidth="0.9"
+                      opacity="0.35"
+                    />
+                  </>
+                )}
+              </g>
+            ))}
+          </g>
+
+          {/* WiFi AP Ceiling Nodes */}
+          {layout.wifiAPs.map((ap, idx) => (
+            <g key={idx}>
+              <circle
+                cx={ap.x}
+                cy={ap.y}
+                r="4.5"
+                fill="#FFFFFF"
+                stroke="#1E40AF"
+                strokeWidth="1.6"
+              />
+              <text
+                x={ap.x + 8}
+                y={ap.y + 3}
+                fill="#1E40AF"
+                fontSize="7"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                {ap.label}
+              </text>
+            </g>
+          ))}
+        </svg>
       </div>
 
-      {/* Architectural Legend Strip */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-neutral-200 pt-3 font-mono text-[10px] uppercase tracking-wider text-neutral-500">
+      {/* Non-Occluding Video Door Call Banner Below Floorplan */}
+      {layout.hasVdp && vdpRinging && (
+        <div
+          role="status"
+          className="mt-3 flex items-center justify-between rounded-[6px] border border-accent/30 bg-accent/5 px-3.5 py-2 text-xs text-black"
+        >
+          <span className="font-medium">
+            Video Door Phone · Front entrance visitor bell active
+          </span>
+          <span className="font-mono text-[11px] font-medium text-accent">
+            Intercom Live
+          </span>
+        </div>
+      )}
+
+      {/* Complete Architectural Legend */}
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-200 pt-3 font-mono text-[10px] text-neutral-600">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-black inline-block" />
+          <span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-black" />
           Controllers ({layout.rooms.filter((r) => r.hasController).length})
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full border border-accent bg-white inline-block" />
+          <span className="inline-block h-2.5 w-2.5 rounded-full border border-neutral-900 bg-amber-400" />
+          Lights &amp; Fans
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="inline-block h-2 w-2 rounded-full border border-accent bg-white" />
           WiFi APs ({layout.wifiAPs.length})
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] border border-black bg-white inline-block" />
+          <span className="inline-block h-2.5 w-2.5 rounded-[2px] border border-black bg-white" />
           Door Sensors ({layout.doorSensors.length})
         </span>
         {layout.presenceZones.length > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-accent inline-block" />
+            <span className="inline-block h-2 w-2 rounded-full bg-accent" />
             Presence ({layout.presenceZones.length})
+          </span>
+        )}
+        {layout.curtains.length > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-1.5 w-3 rounded-[1px] bg-accent" />
+            Curtains ({layout.curtains.length})
           </span>
         )}
       </div>

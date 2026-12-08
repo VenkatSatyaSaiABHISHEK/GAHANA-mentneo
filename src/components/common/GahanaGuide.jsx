@@ -18,7 +18,6 @@ const SECTION_IDS = [
   "contact",
 ];
 
-// Soft-3D generated mascot image registry (preloaded on mount)
 const MASCOT_SRC = "/images/guide-wave.webp";
 
 function getPoseForSection(sectionId, bookletOpen) {
@@ -31,7 +30,12 @@ function getPoseForSection(sectionId, bookletOpen) {
   ) {
     return "point";
   }
-  if (sectionId === "app" || sectionId === "pricing" || sectionId === "final-cta" || sectionId === "contact") {
+  if (
+    sectionId === "app" ||
+    sectionId === "pricing" ||
+    sectionId === "final-cta" ||
+    sectionId === "contact"
+  ) {
     return "thumbs";
   }
   return "wave";
@@ -46,7 +50,6 @@ export function GahanaGuide({ onOpenQuote }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isNear, setIsNear] = useState(false);
   const [isIdle, setIsIdle] = useState(false);
-  const [blinkDim, setBlinkDim] = useState(false);
   const [gazeOffset, setGazeOffset] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
   const [dismissed, setDismissed] = useState(() => {
     if (typeof window === "undefined") return false;
@@ -57,18 +60,15 @@ export function GahanaGuide({ onOpenQuote }) {
     }
   });
 
-  const fullMessage =
+  const activeMessage =
     GUIDE_CONTENT.sectionMessages[activeSection] ??
     GUIDE_CONTENT.sectionMessages.top;
-  const [typedText, setTypedText] = useState(fullMessage);
 
-  // Preload soft-3D mascot image on mount
   useEffect(() => {
     const img = new window.Image();
     img.src = MASCOT_SRC;
   }, []);
 
-  // Detect coarse/touch pointer so gaze tracking is disabled on touch devices
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) return undefined;
     const mq = window.matchMedia("(pointer: coarse)");
@@ -81,7 +81,6 @@ export function GahanaGuide({ onOpenQuote }) {
     };
   }, []);
 
-  // Track which section is currently viewed based on viewport position
   useEffect(() => {
     let rafId = 0;
 
@@ -115,7 +114,6 @@ export function GahanaGuide({ onOpenQuote }) {
     };
   }, []);
 
-  // Desktop cursor angle tracking, proximity detection, and 4s idle breathing/blink
   useEffect(() => {
     if (reducedMotion || isTouchDevice) return undefined;
 
@@ -161,49 +159,7 @@ export function GahanaGuide({ onOpenQuote }) {
     };
   }, [reducedMotion, isTouchDevice]);
 
-  // Periodic subtle blink-style crossfade when idle
-  useEffect(() => {
-    if (reducedMotion || !isIdle) return undefined;
-
-    let resetTimer = 0;
-    const blinkLoop = window.setInterval(() => {
-      setBlinkDim(true);
-      resetTimer = window.setTimeout(() => setBlinkDim(false), 140);
-    }, 3600);
-
-    return () => {
-      window.clearInterval(blinkLoop);
-      window.clearTimeout(resetTimer);
-    };
-  }, [reducedMotion, isIdle]);
-
-  // Typing animation for bubble message transitions
-  useEffect(() => {
-    if (dismissed || reducedMotion) return undefined;
-
-    let index = 0;
-    const startTimer = window.setTimeout(() => {
-      setTypedText("");
-    }, 0);
-
-    const timer = window.setInterval(() => {
-      index += 1;
-      setTypedText(fullMessage.slice(0, index));
-      if (index >= fullMessage.length) {
-        window.clearInterval(timer);
-      }
-    }, 16);
-
-    return () => {
-      window.clearTimeout(startTimer);
-      window.clearInterval(timer);
-    };
-  }, [fullMessage, dismissed, reducedMotion]);
-
-  const displayedText = reducedMotion ? fullMessage : typedText;
   const pose = isNear ? "wave" : getPoseForSection(activeSection, bookletOpen);
-
-  // Subtle pose micro-transforms synced per section without SVG artwork
   const poseTilt =
     pose === "point"
       ? -3
@@ -212,6 +168,8 @@ export function GahanaGuide({ onOpenQuote }) {
         : pose === "tablet"
           ? -1
           : 0;
+
+  const showBubble = !dismissed && (isHovered || activeSection === "top");
 
   const handleDismissBubble = (event) => {
     event.stopPropagation();
@@ -229,35 +187,34 @@ export function GahanaGuide({ onOpenQuote }) {
         aria-label={GUIDE_CONTENT.name}
         className="fixed bottom-3 right-3 z-40 flex items-end gap-2.5 sm:bottom-6 sm:right-6 sm:gap-3"
       >
-        {/* Contextual Speech Bubble */}
+        {/* Unobtrusive Guide Note (visible on Hero or Mascot Hover, never spamming scroll) */}
         <AnimatePresence>
-          {!dismissed && (
+          {showBubble && (
             <motion.div
               initial={
                 reducedMotion
                   ? { opacity: 1 }
-                  : { opacity: 0, y: 8, scale: 0.96 }
+                  : { opacity: 0, y: 6, scale: 0.98 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={
                 reducedMotion
                   ? { opacity: 0 }
-                  : { opacity: 0, y: 6, scale: 0.96 }
+                  : { opacity: 0, y: 4, scale: 0.98 }
               }
-              transition={{ duration: 0.2 }}
-              role="status"
-              aria-live="polite"
-              className="relative mb-4 max-w-[185px] rounded-2xl border border-neutral-200 bg-white/95 px-3 py-2 pr-7 text-[11px] leading-snug text-black shadow-lg backdrop-blur-sm sm:mb-5 sm:max-w-[210px] sm:px-3.5 sm:py-2.5 sm:pr-7 sm:text-xs"
+              transition={{ duration: 0.18 }}
+              role="note"
+              className="relative mb-4 max-w-[190px] rounded-lg border border-neutral-200 bg-white/95 px-3 py-2 pr-7 text-[11px] leading-snug text-black shadow-lg backdrop-blur-sm sm:mb-5 sm:max-w-[215px] sm:px-3.5 sm:py-2.5 sm:pr-7 sm:text-xs"
             >
               <button
                 type="button"
                 onClick={handleDismissBubble}
                 aria-label="Dismiss guide message"
-                className="absolute right-1.5 top-1.5 rounded-full p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black focus:outline-none focus:ring-2 focus:ring-black"
+                className="absolute right-1.5 top-1.5 inline-flex h-5 w-5 items-center justify-center rounded-[4px] text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 <X className="h-3 w-3" />
               </button>
-              <p className="font-medium text-neutral-900">{displayedText}</p>
+              <p className="font-medium text-neutral-900">{activeMessage}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -270,11 +227,12 @@ export function GahanaGuide({ onOpenQuote }) {
           onClick={() => setBookletOpen(true)}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          aria-label="Open Gahana Tech Guide quick booklet"
+          onFocus={() => setIsHovered(true)}
+          onBlur={() => setIsHovered(false)}
+          aria-label="Open Gahana Guide quick menu"
           aria-expanded={bookletOpen}
-          className="group relative flex h-20 w-14 shrink-0 flex-col items-center justify-end rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 sm:h-28 sm:w-20"
+          className="group relative flex h-20 w-14 shrink-0 flex-col items-center justify-end rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 sm:h-28 sm:w-20"
         >
-          {/* Soft elliptical ground contact shadow */}
           <span
             aria-hidden="true"
             className="pointer-events-none absolute bottom-0.5 h-2 w-10 rounded-full bg-black/20 blur-[4px] transition-transform duration-200 group-hover:scale-90 sm:w-14"
@@ -291,23 +249,16 @@ export function GahanaGuide({ onOpenQuote }) {
                     isHovered ? -4 : gazeOffset.ty
                   }px, 0) rotateX(${gazeOffset.rx}deg) rotateY(${
                     gazeOffset.ry + poseTilt
-                  }deg) scale(${isHovered || isNear ? 1.04 : 1})`,
+                  }deg) scale(${isHovered || isNear ? 1.03 : 1})`,
             }}
           >
             <img
               src={MASCOT_SRC}
-              alt="Gahana Tech Guide — soft 3D technician mascot in a white cap and tool belt holding a tablet"
+              alt="Gahana Guide soft 3D technician"
               decoding="async"
-              className={`h-full w-full object-contain transition-opacity duration-100 select-none ${
-                blinkDim ? "opacity-85" : "opacity-100"
-              }`}
+              className="h-full w-full object-contain select-none"
             />
           </div>
-
-          <span
-            className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-accent"
-            aria-hidden="true"
-          />
         </button>
       </aside>
 

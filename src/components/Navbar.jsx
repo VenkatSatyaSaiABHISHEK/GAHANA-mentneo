@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { NAVBAR_CONTENT } from "../data/content";
 import { scrollToSection } from "../hooks/useLenis";
 import { Button } from "./ui/button";
+import { BrandMark } from "./common/BrandMark";
 
 export function Navbar({ onOpenQuote }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,12 +20,9 @@ export function Navbar({ onOpenQuote }) {
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, "#top")}
-          className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-black sm:text-lg"
+          className="inline-flex items-center gap-2 rounded-[4px] font-display text-base font-semibold tracking-tight text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4 sm:text-lg"
         >
-          <span
-            className="h-2 w-2 rounded-full bg-accent"
-            aria-hidden="true"
-          />
+          <BrandMark className="h-4 w-4 text-neutral-950" />
           <span>{NAVBAR_CONTENT.brand}</span>
         </a>
 
@@ -38,20 +36,20 @@ export function Navbar({ onOpenQuote }) {
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="text-sm font-medium text-neutral-600 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
+              className="rounded-[4px] text-sm font-medium text-neutral-600 transition-colors hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
             >
               {link.label}
             </a>
           ))}
 
-          <Button size="sm" onClick={onOpenQuote} className="h-9 px-5 text-sm">
+          <Button size="sm" onClick={onOpenQuote}>
             {NAVBAR_CONTENT.ctaLabel}
           </Button>
         </nav>
 
-        {/* Mobile menu actions */}
+        {/* Mobile actions (matched h-9 height) */}
         <div className="flex items-center gap-2 md:hidden">
-          <Button size="sm" onClick={onOpenQuote} className="h-8 px-3.5 text-xs">
+          <Button size="sm" onClick={onOpenQuote}>
             {NAVBAR_CONTENT.ctaLabel}
           </Button>
           <button
@@ -59,7 +57,7 @@ export function Navbar({ onOpenQuote }) {
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-black transition-colors hover:bg-neutral-100"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[5px] border border-neutral-300 text-black transition-colors hover:border-neutral-950 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" />
@@ -76,13 +74,13 @@ export function Navbar({ onOpenQuote }) {
           aria-label="Mobile navigation"
           className="border-t border-neutral-200 bg-white px-6 py-4 md:hidden"
         >
-          <div className="flex flex-col space-y-3">
+          <div className="flex flex-col space-y-2">
             {NAVBAR_CONTENT.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="border-b border-neutral-100 py-2 text-base font-medium text-neutral-800 transition-colors hover:text-black last:border-b-0"
+                className="border-b border-neutral-100 py-2.5 text-base font-medium text-neutral-800 transition-colors hover:text-black last:border-b-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
               >
                 {link.label}
               </a>

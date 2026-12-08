@@ -43,7 +43,15 @@ function downloadVCard(back) {
  * Renders a crisp high-resolution visiting card PNG (front & back 3.5:2 layout)
  * onto an offscreen canvas and triggers download.
  */
-function downloadVisitingCardPNG(front, back) {
+async function downloadVisitingCardPNG(front, back) {
+  if (typeof document !== "undefined" && document.fonts?.ready) {
+    try {
+      await document.fonts.ready;
+    } catch {
+      // Proceed cleanly with loaded fonts
+    }
+  }
+
   const cardW = 1050;
   const cardH = 600;
   const gap = 48;
@@ -61,26 +69,30 @@ function downloadVisitingCardPNG(front, back) {
     ctx.closePath();
   };
 
-  ctx.fillStyle = "#F8FAFC";
+  ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   // FRONT CARD (Black)
   const fx = pad;
   const fy = pad;
   ctx.save();
-  drawRoundedRect(fx, fy, cardW, cardH, 28);
-  ctx.fillStyle = "#050505";
+  drawRoundedRect(fx, fy, cardW, cardH, 24);
+  ctx.fillStyle = "#080809";
   ctx.fill();
   ctx.strokeStyle = "#262626";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  drawRoundedRect(fx + 22, fy + 22, cardW - 44, cardH - 44, 18);
+  drawRoundedRect(fx + 20, fy + 20, cardW - 40, cardH - 40, 12);
   ctx.strokeStyle = "rgba(255,255,255,0.12)";
   ctx.lineWidth = 1.5;
   ctx.stroke();
 
-  ctx.fillStyle = "#FFFFFF";
+  const foil = ctx.createLinearGradient(fx + 240, fy, fx + cardW - 240, fy + cardH);
+  foil.addColorStop(0, "#d4d4d8");
+  foil.addColorStop(0.5, "#ffffff");
+  foil.addColorStop(1, "#a1a1aa");
+  ctx.fillStyle = foil;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = '600 104px "Clash Display", system-ui, sans-serif';
@@ -99,7 +111,7 @@ function downloadVisitingCardPNG(front, back) {
   const bx = pad;
   const by = pad + cardH + gap;
   ctx.save();
-  drawRoundedRect(bx, by, cardW, cardH, 28);
+  drawRoundedRect(bx, by, cardW, cardH, 24);
   ctx.fillStyle = "#FFFFFF";
   ctx.fill();
   ctx.strokeStyle = "#E5E7EB";
@@ -114,7 +126,7 @@ function downloadVisitingCardPNG(front, back) {
 
   ctx.fillStyle = "#000000";
   ctx.font = '600 48px "Clash Display", system-ui, sans-serif';
-  ctx.fillText(back.name, textX, cursorY);
+  ctx.fillText(back.name.toUpperCase(), textX, cursorY);
 
   if (back.designation) {
     cursorY += 36;
@@ -143,12 +155,8 @@ function downloadVisitingCardPNG(front, back) {
   ctx.fillText(back.email, textX, cursorY);
 
   cursorY += 44;
+  ctx.font = '500 26px "JetBrains Mono", monospace';
   ctx.fillText(back.phoneDisplay, textX, cursorY);
-
-  ctx.fillStyle = "#2563EB";
-  ctx.beginPath();
-  ctx.arc(bx + cardW - 76, by + 76, 8, 0, Math.PI * 2);
-  ctx.fill();
   ctx.restore();
 
   canvas.toBlob((blob) => {
@@ -228,45 +236,42 @@ export function ContactCard() {
   const handleCopy = async (event, field, value) => {
     event.stopPropagation();
     try {
+      if (!navigator.clipboard?.writeText) return;
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
       window.setTimeout(() => {
         setCopiedField((current) => (current === field ? null : current));
       }, 1800);
     } catch {
-      setCopiedField(field);
-      window.setTimeout(() => setCopiedField(null), 1800);
+      // Clipboard write unavailable; allow manual selection cleanly
     }
   };
 
   return (
     <section
       id="contact"
-      className="border-t border-neutral-200 bg-white pt-24 pb-32 sm:pt-32 sm:pb-40"
+      className="border-t border-neutral-200 bg-white pt-20 pb-28 sm:pt-28 sm:pb-32"
     >
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        {/* Section Header */}
         <div className="text-center">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+          <p className="font-sans text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
             {CONTACT_CARD_CONTENT.heading}
           </p>
-          <h2 className="text-section-display mt-3 font-display font-semibold text-black">
+          <h2 className="text-section-display mt-2 font-display font-medium text-black">
             {CONTACT_CARD_CONTENT.subheading}
           </h2>
         </div>
 
-        {/* 3D Visiting Card Stage */}
         <motion.div
           initial={
-            reducedMotion ? false : { opacity: 0, y: 36, rotateZ: -1.4 }
+            reducedMotion ? false : { opacity: 0, y: 24, rotateZ: -1 }
           }
           whileInView={{ opacity: 1, y: 0, rotateZ: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-14 flex flex-col items-center"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-12 flex flex-col items-center"
         >
           <div className="relative w-full max-w-[360px] sm:max-w-[560px]">
-            {/* Moving elliptical floor shadow underneath the physical card */}
             <motion.div
               aria-hidden="true"
               style={
@@ -288,16 +293,10 @@ export function ContactCard() {
               onPointerMove={handlePointerMove}
               onPointerLeave={handlePointerLeave}
               style={{ perspective: "1200px" }}
-              className="relative w-full cursor-pointer rounded-[14px] focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
+              className="relative w-full cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-4"
             >
               {reducedMotion ? (
-                <div
-                  className="relative aspect-[3.5/2] w-full rounded-[14px]"
-                  style={{
-                    boxShadow:
-                      "0 2px 5px rgba(0,0,0,0.14), 0 12px 26px -6px rgba(0,0,0,0.15), 0 32px 64px -16px rgba(0,0,0,0.16)",
-                  }}
-                >
+                <div className="relative aspect-[3.5/2] w-full rounded-xl">
                   {!isFlipped ? (
                     <CardFront front={front} cursorPct={cursorPct} />
                   ) : (
@@ -305,7 +304,6 @@ export function ContactCard() {
                       back={back}
                       copiedField={copiedField}
                       onCopy={handleCopy}
-                      reducedMotion
                     />
                   )}
                 </div>
@@ -320,27 +318,23 @@ export function ContactCard() {
                 >
                   <motion.div
                     animate={{ rotateY: isFlipped ? 180 : 0 }}
-                    transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       transformStyle: "preserve-3d",
-                      boxShadow:
-                        "0 2px 5px rgba(0,0,0,0.14), 0 12px 26px -6px rgba(0,0,0,0.15), 0 32px 64px -16px rgba(0,0,0,0.16)",
                     }}
-                    className="relative h-full w-full rounded-[14px]"
+                    className="relative h-full w-full rounded-xl"
                   >
-                    {/* Physical ~1mm Card Core Thickness Layer */}
                     <div
                       aria-hidden="true"
                       style={{ transform: "translateZ(-1.5px)" }}
-                      className="pointer-events-none absolute inset-0 rounded-[14px] border border-neutral-500/40 bg-neutral-700"
+                      className="pointer-events-none absolute inset-0 rounded-xl border border-neutral-500/40 bg-neutral-700"
                     />
                     <div
                       aria-hidden="true"
                       style={{ transform: "translateZ(0px)" }}
-                      className="pointer-events-none absolute inset-0 rounded-[14px] border border-neutral-400/50 bg-neutral-600"
+                      className="pointer-events-none absolute inset-0 rounded-xl border border-neutral-400/50 bg-neutral-600"
                     />
 
-                    {/* FRONT FACE (Black) */}
                     <div
                       style={{
                         backfaceVisibility: "hidden",
@@ -351,7 +345,6 @@ export function ContactCard() {
                       <CardFront front={front} cursorPct={cursorPct} />
                     </div>
 
-                    {/* BACK FACE (White) */}
                     <div
                       style={{
                         backfaceVisibility: "hidden",
@@ -363,7 +356,6 @@ export function ContactCard() {
                         back={back}
                         copiedField={copiedField}
                         onCopy={handleCopy}
-                        reducedMotion={false}
                       />
                     </div>
                   </motion.div>
@@ -372,33 +364,31 @@ export function ContactCard() {
             </div>
           </div>
 
-          <p className="mt-8 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-400">
+          <p className="mt-8 font-sans text-xs font-medium uppercase tracking-[0.08em] text-neutral-400">
             {CONTACT_CARD_CONTENT.flipHint}
           </p>
 
-          {/* Toast for Copied status */}
-          <div className="mt-2 h-5" aria-live="polite">
+          <div className="mt-2 h-6" aria-live="polite">
             {copiedField && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-black px-2.5 py-1 font-mono text-[10px] font-medium text-white">
                 <Check className="h-3 w-3" />
                 Copied {copiedField}
               </span>
             )}
           </div>
 
-          {/* Actions Below Card */}
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <Button asChild size="default">
               <a href={`tel:${back.phoneHref}`}>
-                <Phone className="mr-2 h-4 w-4" />
-                {actions.callLabel}
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>{actions.callLabel}</span>
               </a>
             </Button>
 
             <Button asChild variant="outline" size="default">
               <a href={`mailto:${back.email}`}>
-                <Mail className="mr-2 h-4 w-4" />
-                {actions.emailLabel}
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>{actions.emailLabel}</span>
               </a>
             </Button>
 
@@ -408,8 +398,8 @@ export function ContactCard() {
               size="default"
               onClick={() => downloadVCard(back)}
             >
-              <UserPlus className="mr-2 h-4 w-4" />
-              {actions.saveContactLabel}
+              <UserPlus className="h-4 w-4" aria-hidden="true" />
+              <span>{actions.saveContactLabel}</span>
             </Button>
 
             <Button
@@ -418,8 +408,8 @@ export function ContactCard() {
               size="default"
               onClick={() => downloadVisitingCardPNG(front, back)}
             >
-              <Download className="mr-2 h-4 w-4" />
-              {actions.downloadCardLabel}
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>{actions.downloadCardLabel}</span>
             </Button>
           </div>
         </motion.div>
@@ -433,27 +423,20 @@ function CardFront({ front, cursorPct }) {
   const foilShift = 35 + cursorPct.x * 0.4;
 
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[14px] border border-neutral-800 bg-[#050505] px-6 text-white">
-      {/* Top-edge specular highlight */}
+    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-neutral-800 bg-[#080809] px-6 text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
       />
-
-      {/* Thin 1px inner border at ~12% white */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-[10px] border border-white/[0.12]"
+        className="pointer-events-none absolute inset-2.5 rounded-[4px] border border-white/[0.12]"
       />
-
-      {/* Subtle fine grain surface texture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{ backgroundImage: GRAIN_PATTERN, backgroundSize: "140px 140px" }}
       />
-
-      {/* Cursor-tracking soft radial sheen */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-300"
@@ -462,9 +445,8 @@ function CardFront({ front, cursorPct }) {
         }}
       />
 
-      {/* Subtle cursor-shifting metallic foil display title */}
       <span
-        className="relative z-10 bg-clip-text font-display text-4xl font-semibold tracking-[-0.03em] text-transparent sm:text-5xl"
+        className="relative z-10 bg-clip-text font-display text-4xl font-semibold tracking-[-0.02em] text-transparent sm:text-5xl"
         style={{
           backgroundImage: `linear-gradient(${foilAngle}deg, #d4d4d8 0%, #ffffff ${foilShift}%, #a1a1aa 78%, #ffffff 100%)`,
         }}
@@ -479,33 +461,28 @@ function CardFront({ front, cursorPct }) {
   );
 }
 
-function CardBack({ back, copiedField, onCopy, reducedMotion }) {
+function CardBack({ back, copiedField, onCopy }) {
   return (
-    <div className="relative flex h-full w-full items-center justify-between overflow-hidden rounded-[14px] border border-neutral-200 bg-white p-5 text-left sm:p-8">
-      {/* Top-edge subtle reflection highlight */}
+    <div className="relative flex h-full w-full items-center justify-between overflow-hidden rounded-xl border border-neutral-200 bg-white p-5 text-left sm:p-8">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neutral-100 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-neutral-200 to-transparent"
       />
-
-      {/* Subtle tactile matte paper texture */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{ backgroundImage: GRAIN_PATTERN, backgroundSize: "140px 140px" }}
       />
 
-      {/* Bottom-left generated light-grey smart house watermark */}
       <img
         src="/images/house-watermark.webp"
         alt=""
         aria-hidden="true"
         decoding="async"
-        className="pointer-events-none absolute -bottom-7 -left-6 w-40 opacity-20 select-none sm:-bottom-9 sm:-left-8 sm:w-56"
+        className="pointer-events-none absolute -bottom-7 -left-6 w-40 opacity-15 select-none sm:-bottom-9 sm:-left-8 sm:w-56"
       />
 
-      {/* Left/Center Hierarchy */}
-      <div className="relative z-10 max-w-[65%] sm:max-w-[68%]">
+      <div className="relative z-10 max-w-[78%] sm:max-w-[76%]">
         <h3 className="font-display text-xl font-semibold uppercase tracking-[-0.02em] text-black sm:text-2xl">
           {back.name}
         </h3>
@@ -533,12 +510,12 @@ function CardBack({ back, copiedField, onCopy, reducedMotion }) {
             data-copy-control
             onClick={(e) => onCopy(e, "email", back.email)}
             aria-label={`Copy email ${back.email}`}
-            className="flex items-center gap-2 rounded-md text-left font-medium transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+            className="flex items-center gap-2 rounded-[4px] px-1 py-0.5 text-left font-medium transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
           >
-            <Mail className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
+            <Mail className="h-3.5 w-3.5 shrink-0 text-neutral-500" aria-hidden="true" />
             <span className="truncate">{back.email}</span>
             {copiedField === "email" && (
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+              <span className="font-mono text-[10px] font-medium text-accent">
                 Copied
               </span>
             )}
@@ -549,14 +526,14 @@ function CardBack({ back, copiedField, onCopy, reducedMotion }) {
             data-copy-control
             onClick={(e) => onCopy(e, "phone", back.phoneDisplay)}
             aria-label={`Copy phone ${back.phoneDisplay}`}
-            className="flex items-center gap-2 rounded-md text-left font-medium transition-colors hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+            className="flex items-center gap-2 rounded-[4px] px-1 py-0.5 text-left font-medium transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
           >
-            <Phone className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
-            <span className="font-mono text-xs sm:text-sm">
+            <Phone className="h-3.5 w-3.5 shrink-0 text-neutral-500" aria-hidden="true" />
+            <span className="font-mono text-xs tabular-nums sm:text-sm">
               {back.phoneDisplay}
             </span>
             {copiedField === "phone" && (
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+              <span className="font-mono text-[10px] font-medium text-accent">
                 Copied
               </span>
             )}
@@ -564,24 +541,10 @@ function CardBack({ back, copiedField, onCopy, reducedMotion }) {
         </div>
       </div>
 
-      {/* Right Side Generated Soft-3D Mascot */}
-      <div className="relative z-10 flex shrink-0 items-end justify-center self-end">
-        <div
-          className={`relative h-24 w-16 sm:h-36 sm:w-24 ${
-            !reducedMotion ? "animate-mascot-breathe" : ""
-          }`}
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-2 right-2 h-2 rounded-full bg-black/15 blur-[3px]"
-          />
-          <img
-            src="/images/guide-wave.webp"
-            alt="Gahana Tech Guide soft 3D mascot waving"
-            decoding="async"
-            className="h-full w-full object-contain select-none"
-          />
-        </div>
+      <div className="relative z-10 hidden sm:flex items-end self-end">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400">
+          Gahana · Mentneo
+        </p>
       </div>
     </div>
   );

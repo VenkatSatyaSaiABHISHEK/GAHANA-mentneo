@@ -10,7 +10,13 @@ export default {
       },
       colors: {
         accent: {
-          DEFAULT: "#2563EB",
+          DEFAULT: "#1E40AF",
+        },
+        stone: {
+          DEFAULT: "#F7F7F5",
+        },
+        obsidian: {
+          DEFAULT: "#0C0C0E",
         },
       },
     },

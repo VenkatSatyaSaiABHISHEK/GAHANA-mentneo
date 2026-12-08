@@ -8,13 +8,20 @@ import {
   DialogTitle,
 } from "../ui/dialog";
 import { Button } from "../ui/button";
-import { QUOTE_DIALOG_CONTENT, SITE_META } from "../../data/content";
+import { TierSelector } from "./TierSelector";
+import { CONTACT_CARD_CONTENT, QUOTE_DIALOG_CONTENT, SITE_META } from "../../data/content";
 
-// Encoded target relay endpoints kept outside visible UI messages
+// Target relay endpoints kept out of visible confirmation screens
 const RELAY_ENDPOINTS = [
   "https://formsubmit.co/ajax/official@saadhyam.com",
   "https://formsubmit.co/ajax/chgroup22@gmail.com",
 ];
+
+const FIELD_INPUT_CLASS =
+  "w-full rounded-[6px] border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 transition-colors focus-visible:border-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1";
+
+const FIELD_LABEL_CLASS =
+  "mb-1.5 block font-sans text-xs font-medium text-neutral-700";
 
 export function QuoteDialog({
   open,
@@ -52,7 +59,7 @@ export function QuoteDialog({
         setErrorMessage("");
         setNotesEdited(false);
         setHomeTypeOverride(null);
-      }, 200);
+      }, 150);
     }
   };
 
@@ -122,14 +129,13 @@ export function QuoteDialog({
     };
 
     setSubmitting(true);
+    let serverOk = false;
+    let serverForwarded = false;
+    let serverSkipped = false;
+
     try {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 7000);
-
-      let serverOk = false;
-      let serverForwarded = false;
-      let serverSkipped = false;
-
       try {
         const response = await fetch("/api/quotes", {
           method: "POST",
@@ -149,15 +155,20 @@ export function QuoteDialog({
             serverForwarded = Boolean(data.forwarded);
             serverSkipped = Boolean(data.skipped);
           }
-        } else if (response.status >= 400 && response.status < 405 && contentType.includes("application/json")) {
+        } else if (
+          response.status >= 400 &&
+          response.status < 405 &&
+          contentType.includes("application/json")
+        ) {
           const errData = await response.json().catch(() => ({}));
-          throw new Error(errData?.error || "Please check your details and try again.");
+          throw new Error(
+            errData?.error || "Please check your details and try again."
+          );
         }
       } finally {
         window.clearTimeout(timer);
       }
 
-      // If /api/quotes succeeded without server-side email forwarding, or if /api/quotes was unavailable
       let relayOk = serverForwarded;
       if ((!serverOk || !serverForwarded) && !serverSkipped && !payload.website) {
         relayOk = await sendDirectRelay(payload);
@@ -165,7 +176,7 @@ export function QuoteDialog({
 
       if (!serverOk && !relayOk) {
         throw new Error(
-          "Could not reach our server right now. Please check your connection or call 6281363741."
+          `We couldn't send your request right now. Please check your connection or call ${CONTACT_CARD_CONTENT.back.phoneDisplay}.`
         );
       }
 
@@ -187,7 +198,7 @@ export function QuoteDialog({
         {!submitted ? (
           <>
             <DialogHeader>
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+              <span className="font-sans text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
                 {SITE_META.brandUpper}
               </span>
               <DialogTitle>{QUOTE_DIALOG_CONTENT.title}</DialogTitle>
@@ -197,7 +208,6 @@ export function QuoteDialog({
             </DialogHeader>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-              {/* Hidden honeypot for spam bots */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="quote-website">Website</label>
                 <input
@@ -215,73 +225,50 @@ export function QuoteDialog({
                 />
               </div>
 
-              {/* 2BHK / 3BHK / 4BHK Selector */}
               <div>
-                <p className="mb-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700">
+                <p className={FIELD_LABEL_CLASS}>
                   {QUOTE_DIALOG_CONTENT.fields.homeTypeLabel}
                 </p>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {QUOTE_DIALOG_CONTENT.homeTypes.map((tier) => {
-                    const active = selectedHomeType === tier.id;
-                    return (
-                      <button
-                        key={tier.id}
-                        type="button"
-                        onClick={() => setHomeTypeOverride(tier.id)}
-                        className={`rounded-lg border px-3 py-2 text-left transition-colors ${
-                          active
-                            ? "border-black bg-black text-white"
-                            : "border-neutral-300 bg-white text-black hover:border-black"
-                        }`}
-                      >
-                        <p className="font-display text-xs font-semibold">
-                          {tier.id}
-                        </p>
-                        <p
-                          className={`font-mono text-[10px] ${
-                            active ? "text-neutral-300" : "text-neutral-500"
-                          }`}
-                        >
-                          {tier.label.replace(`${tier.id} · `, "")}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
+                <TierSelector
+                  compact
+                  value={selectedHomeType}
+                  onChange={setHomeTypeOverride}
+                  ariaLabel={QUOTE_DIALOG_CONTENT.fields.homeTypeLabel}
+                />
               </div>
 
               <div>
-                <label
-                  htmlFor="quote-name"
-                  className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
-                >
+                <label htmlFor="quote-name" className={FIELD_LABEL_CLASS}>
                   {QUOTE_DIALOG_CONTENT.fields.nameLabel}
                 </label>
                 <input
                   id="quote-name"
                   type="text"
                   required
+                  aria-invalid={Boolean(errorMessage && formState.name.trim().length < 2)}
+                  aria-describedby={errorMessage ? "quote-form-error" : undefined}
                   value={formState.name}
                   onChange={(e) =>
                     setFormState((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder={QUOTE_DIALOG_CONTENT.fields.namePlaceholder}
-                  className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
+                  className={FIELD_INPUT_CLASS}
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="quote-phone"
-                    className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
-                  >
+                  <label htmlFor="quote-phone" className={FIELD_LABEL_CLASS}>
                     {QUOTE_DIALOG_CONTENT.fields.phoneLabel}
                   </label>
                   <input
                     id="quote-phone"
                     type="tel"
                     required
+                    aria-invalid={Boolean(
+                      errorMessage && formState.phone.replace(/\D/g, "").length < 7
+                    )}
+                    aria-describedby={errorMessage ? "quote-form-error" : undefined}
                     value={formState.phone}
                     onChange={(e) =>
                       setFormState((prev) => ({
@@ -290,15 +277,12 @@ export function QuoteDialog({
                       }))
                     }
                     placeholder={QUOTE_DIALOG_CONTENT.fields.phonePlaceholder}
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
+                    className={FIELD_INPUT_CLASS}
                   />
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="quote-city"
-                    className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
-                  >
+                  <label htmlFor="quote-city" className={FIELD_LABEL_CLASS}>
                     {QUOTE_DIALOG_CONTENT.fields.cityLabel}
                   </label>
                   <input
@@ -312,16 +296,13 @@ export function QuoteDialog({
                       }))
                     }
                     placeholder={QUOTE_DIALOG_CONTENT.fields.cityPlaceholder}
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
+                    className={FIELD_INPUT_CLASS}
                   />
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="quote-notes"
-                  className="mb-1.5 block font-mono text-[11px] font-medium uppercase tracking-wider text-neutral-700"
-                >
+                <label htmlFor="quote-notes" className={FIELD_LABEL_CLASS}>
                   {QUOTE_DIALOG_CONTENT.fields.notesLabel}
                 </label>
                 <textarea
@@ -333,14 +314,15 @@ export function QuoteDialog({
                     setFormState((prev) => ({ ...prev, notes: e.target.value }));
                   }}
                   placeholder={QUOTE_DIALOG_CONTENT.fields.notesPlaceholder}
-                  className="w-full resize-none rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-neutral-400 focus:border-black focus:outline-none"
+                  className={`${FIELD_INPUT_CLASS} resize-none`}
                 />
               </div>
 
               {errorMessage && (
                 <p
+                  id="quote-form-error"
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
+                  className="rounded-[6px] border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700"
                 >
                   {errorMessage}
                 </p>
@@ -364,17 +346,17 @@ export function QuoteDialog({
           </>
         ) : (
           <div className="py-6 text-left">
-            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200">
-              <CheckCircle2 className="h-5 w-5 text-accent" />
+            <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md border border-neutral-200 bg-stone">
+              <CheckCircle2 className="h-5 w-5 text-black" aria-hidden="true" />
             </div>
-            <h3 className="font-display text-2xl font-semibold text-black">
+            <h3 className="font-display text-2xl font-medium text-black">
               {QUOTE_DIALOG_CONTENT.successTitle}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
               {QUOTE_DIALOG_CONTENT.successMessage}
             </p>
             <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
-              <span className="font-mono text-xs font-medium text-neutral-500">
+              <span className="font-mono text-xs tabular-nums text-neutral-500">
                 {selectedPkg.label}
               </span>
               <Button
@@ -382,7 +364,7 @@ export function QuoteDialog({
                 variant="outline"
                 onClick={() => handleOpenChange(false)}
               >
-                Done
+                Close
               </Button>
             </div>
           </div>

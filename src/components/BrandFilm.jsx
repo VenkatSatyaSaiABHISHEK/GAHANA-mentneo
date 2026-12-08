@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { BRAND_FILM_CONTENT } from "../data/content";
 import { scrollToSection } from "../hooks/useLenis";
+import { Button } from "./ui/button";
 import {
   Dialog,
   DialogContent,
@@ -36,10 +37,10 @@ function ModalVideoStage({ posterSrc, videoSrc }) {
 }
 
 /**
- * Editorial cinema showcase framing the Mentneo Gahana brand story.
- * Auto-plays (muted by default for browser policy) when scrolled into view,
+ * Dark obsidian cinema band housing the walkthrough video.
+ * Auto-plays (muted first so browsers allow automatic playback) when scrolled into view,
  * docks cleanly into the top-right corner when scrolling down past #film,
- * and seamlessly returns inline when scrolling back up to #film.
+ * and returns inline when scrolling back up.
  */
 export function BrandFilm({ pausedByModal = false }) {
   const slotRef = useRef(null);
@@ -63,8 +64,6 @@ export function BrandFilm({ pausedByModal = false }) {
     pausedByModalRef.current = pausedByModal;
   }, [pausedByModal]);
 
-  // React does not consistently sync the HTML muted attribute before first play();
-  // force defaultMuted/muted directly on the DOM node so scroll autoplay always works.
   useEffect(() => {
     const vid = videoRef.current;
     if (vid) {
@@ -107,14 +106,12 @@ export function BrandFilm({ pausedByModal = false }) {
     }
   }, []);
 
-  // Pause inline/docked player whenever the Hero lightbox modal opens
   useEffect(() => {
     if (pausedByModal) {
       pauseProgrammatically();
     }
   }, [pausedByModal, pauseProgrammatically]);
 
-  // Keep a single persistent <video> synced with scroll visibility & docking
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
@@ -133,7 +130,6 @@ export function BrandFilm({ pausedByModal = false }) {
       const visibleHeight = Math.max(0, visibleBottom - visibleTop);
       const visibleRatio = rect.height > 0 ? visibleHeight / rect.height : 0;
 
-      // 1. Inside or returned up to the #film section -> return video inline & auto-play
       if (visibleRatio >= 0.35) {
         const wasDismissed = dismissedRef.current;
         hasActivatedRef.current = true;
@@ -147,7 +143,6 @@ export function BrandFilm({ pausedByModal = false }) {
         return;
       }
 
-      // 2. Scrolled above #film (Hero / Package / Features) -> undock & pause
       if (rect.top >= vh - 60) {
         setIsDocked(false);
         dismissedRef.current = false;
@@ -156,7 +151,6 @@ export function BrandFilm({ pausedByModal = false }) {
         return;
       }
 
-      // 3. Scrolled down past #film -> dock seamlessly in top-right corner
       if (rect.bottom <= NAVBAR_CLEARANCE_PX + 24) {
         if (
           hasActivatedRef.current &&
@@ -174,7 +168,6 @@ export function BrandFilm({ pausedByModal = false }) {
       rafId = window.requestAnimationFrame(evaluateScrollPosition);
     };
 
-    // Initial check + listeners for both native scroll and resize
     scheduleEval();
     window.addEventListener("scroll", scheduleEval, { passive: true });
     window.addEventListener("resize", scheduleEval, { passive: true });
@@ -259,7 +252,6 @@ export function BrandFilm({ pausedByModal = false }) {
     const vid = videoRef.current;
     if (!vid) return;
 
-    // Explicit chapter tap is a user gesture -> enable audio immediately
     vid.defaultMuted = false;
     vid.muted = false;
     vid.removeAttribute("muted");
@@ -296,71 +288,66 @@ export function BrandFilm({ pausedByModal = false }) {
   return (
     <section
       id="film"
-      className="border-t border-neutral-200 bg-white py-16 sm:py-24"
+      className="border-t border-neutral-800 bg-obsidian py-20 text-white sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        {/* Editorial Header */}
+        {/* Header */}
         <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-accent"
-                aria-hidden="true"
-              />
-              <span>{BRAND_FILM_CONTENT.eyebrow}</span>
-            </div>
-            <h2 className="text-section-display mt-3 font-display font-semibold text-black">
+            <p className="font-sans text-xs font-medium uppercase tracking-[0.08em] text-neutral-400">
+              {BRAND_FILM_CONTENT.eyebrow}
+            </p>
+            <h2 className="text-section-display mt-2 font-display font-medium text-white">
               {BRAND_FILM_CONTENT.heading}
             </h2>
           </div>
 
           <div className="lg:col-span-5 lg:pb-1">
-            <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">
+            <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">
               {BRAND_FILM_CONTENT.subtitle}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-600">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-black">
-                <Film className="h-3 w-3 text-accent" aria-hidden="true" />
+            <div className="mt-4 flex items-center gap-3 font-mono text-xs tabular-nums text-neutral-400">
+              <span className="inline-flex items-center gap-1.5 text-white">
+                <Film className="h-3.5 w-3.5 text-neutral-400" aria-hidden="true" />
                 {BRAND_FILM_CONTENT.durationLabel}
               </span>
-              <span className="rounded-full border border-neutral-200 px-3 py-1">
-                {BRAND_FILM_CONTENT.audioLabel}
+              <span aria-hidden="true" className="text-neutral-700">
+                /
               </span>
+              <span>{BRAND_FILM_CONTENT.audioLabel}</span>
             </div>
           </div>
         </div>
 
-        {/* Matte Cinema Container */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_24px_64px_-28px_rgba(0,0,0,0.12)] sm:mt-12 sm:p-3">
-          {/* Persistent aspect-video placeholder slot prevents scroll jump when docking */}
+        {/* Crisp Cinema Bezel */}
+        <div className="mt-10 sm:mt-12">
           <div
             ref={slotRef}
-            className="relative aspect-video w-full overflow-hidden rounded-xl border border-neutral-200/80 bg-neutral-950"
+            className="relative aspect-video w-full overflow-hidden rounded-lg border border-white/15 bg-black"
           >
-            {/* Editorial Placeholder visible inside #film slot while video floats in corner */}
             {isDocked && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-neutral-950 px-6 text-center text-white">
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-400">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
-                  <span>Playing in Corner Mini-Player</span>
-                </div>
-                <button
+                <p className="font-mono text-xs text-neutral-400">
+                  Playing in corner mini-player
+                </p>
+                <Button
                   type="button"
+                  variant="glass"
+                  size="sm"
                   onClick={handleReturnToSection}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-black"
                 >
                   <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Dock Video Back Here</span>
-                </button>
+                  <span>Return to Full Player</span>
+                </Button>
               </div>
             )}
 
-            {/* Single Persistent Video Container: switches seamlessly between inline & corner dock */}
+            {/* Single Persistent Video Container */}
             <div
               data-docked={isDocked ? "true" : "false"}
               className={
                 isDocked
-                  ? "fixed right-3 top-[74px] z-30 aspect-video w-[216px] overflow-hidden rounded-xl border border-neutral-700/80 bg-black shadow-[0_24px_56px_-12px_rgba(0,0,0,0.45)] ring-1 ring-black/20 sm:right-6 sm:top-20 sm:w-[320px] lg:w-[360px]"
+                  ? "fixed right-3 top-[74px] z-30 aspect-video w-[216px] overflow-hidden rounded-lg border border-neutral-700 bg-black shadow-[0_20px_50px_-12px_rgba(0,0,0,0.55)] sm:right-6 sm:top-20 sm:w-[320px] lg:w-[360px]"
                   : "relative h-full w-full bg-black"
               }
             >
@@ -388,26 +375,23 @@ export function BrandFilm({ pausedByModal = false }) {
                 }`}
               />
 
-              {/* Inline Audio & Play Overlay Helpers */}
+              {/* Crisp Inline Play Trigger */}
               {!isDocked && !hasActivated && !isPlaying && (
                 <button
                   type="button"
                   onClick={() => handleChapterSelect(0, 0)}
                   aria-label={BRAND_FILM_CONTENT.playLabel}
-                  className="group absolute inset-0 flex items-center justify-center bg-black/25 px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group absolute inset-0 flex items-center justify-center bg-black/25 px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/75 px-4 py-2 text-white shadow-xl backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-black sm:gap-3.5 sm:px-7 sm:py-3.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9">
-                      <Play
-                        className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4"
-                        aria-hidden="true"
-                      />
+                  <span className="inline-flex items-center gap-3 rounded-[6px] border border-white/25 bg-black/80 px-4 py-2.5 text-white backdrop-blur-md transition-colors duration-150 group-hover:border-white/60 group-hover:bg-black sm:px-6 sm:py-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-white text-black">
+                      <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
                     </span>
-                    <span className="min-w-0 text-left">
-                      <span className="block font-display text-xs font-semibold tracking-tight sm:text-base">
+                    <span className="text-left">
+                      <span className="block font-display text-sm font-medium tracking-tight sm:text-base">
                         {BRAND_FILM_CONTENT.playLabel}
                       </span>
-                      <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-300 sm:text-[10px] sm:tracking-[0.16em]">
+                      <span className="block font-mono text-[11px] tabular-nums text-neutral-300">
                         {BRAND_FILM_CONTENT.durationLabel} · Play with audio
                       </span>
                     </span>
@@ -415,68 +399,78 @@ export function BrandFilm({ pausedByModal = false }) {
                 </button>
               )}
 
-              {/* Prominent Tap-for-Audio Pill when auto-playing muted inline */}
+              {/* Prominent Unmute Control on Muted Auto-Play */}
               {!isDocked && isPlaying && isMuted && (
-                <button
+                <Button
                   type="button"
+                  variant="glass"
+                  size="xs"
                   onClick={handleToggleMute}
                   aria-label="Unmute brand film audio"
-                  className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/75 px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-white shadow-md backdrop-blur-md transition-colors hover:bg-black sm:right-4 sm:top-4"
+                  className="absolute right-3 top-3 sm:right-4 sm:top-4"
                 >
-                  <VolumeX className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Tap for Audio</span>
-                </button>
+                </Button>
               )}
 
               {/* Docked Corner Mini-Player Controls HUD */}
               {isDocked && (
                 <>
-                  <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/80 via-black/35 to-transparent p-2">
+                  <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/40 to-transparent p-2">
                     <button
                       type="button"
                       onClick={handleReturnToSection}
-                      title="Back to Brand Film section"
-                      className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-black"
+                      title="Back to video section"
+                      className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-white/20 bg-black/75 px-2.5 text-[11px] font-medium text-white backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      <span>Back to Film</span>
+                      {isPlaying && (
+                        <span
+                          className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>Back to Video</span>
                     </button>
 
                     <div className="pointer-events-auto flex items-center gap-1">
-                      <button
+                      <Button
                         type="button"
+                        variant="glass"
+                        size="icon"
                         onClick={handleToggleMute}
                         aria-label={isMuted ? "Unmute video" : "Mute video"}
-                        className="flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black"
                       >
                         {isMuted ? (
-                          <VolumeX className="h-3 w-3" aria-hidden="true" />
+                          <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
-                          <Volume2 className="h-3 w-3 text-accent" aria-hidden="true" />
+                          <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button
                         type="button"
+                        variant="glass"
+                        size="icon"
                         onClick={handleTogglePlayPause}
                         aria-label={isPlaying ? "Pause mini-player" : "Play mini-player"}
-                        className="flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black"
                       >
                         {isPlaying ? (
-                          <Pause className="h-3 w-3" aria-hidden="true" />
+                          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
-                          <Play className="ml-0.5 h-3 w-3 fill-current" aria-hidden="true" />
+                          <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
                         )}
-                      </button>
+                      </Button>
 
-                      <button
+                      <Button
                         type="button"
+                        variant="glass"
+                        size="icon"
                         onClick={handleDismissMiniPlayer}
                         aria-label="Close corner video"
-                        className="flex h-6 w-6 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-black"
                       >
-                        <X className="h-3 w-3" aria-hidden="true" />
-                      </button>
+                        <X className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Button>
                     </div>
                   </div>
 
@@ -486,7 +480,7 @@ export function BrandFilm({ pausedByModal = false }) {
                     aria-hidden="true"
                   >
                     <div
-                      className="h-full bg-accent transition-[width] duration-150"
+                      className="h-full bg-white transition-[width] duration-150"
                       style={{ width: `${Math.min(100, Math.max(0, progressPct))}%` }}
                     />
                   </div>
@@ -495,20 +489,26 @@ export function BrandFilm({ pausedByModal = false }) {
             </div>
           </div>
 
-          {/* Chapter Quick-Seek Bar */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 pt-1">
-            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          {/* Segmented Chapter Strip + Compact Audio/Restart Utilities */}
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div
+              role="tablist"
+              aria-label="Video chapters"
+              className="grid grid-cols-2 divide-x divide-y divide-white/15 overflow-hidden rounded-[6px] border border-white/15 sm:inline-grid sm:grid-cols-4 sm:divide-y-0"
+            >
               {BRAND_FILM_CONTENT.chapters.map((chapter, idx) => {
                 const isSelected = (hasActivated || isPlaying) && activeChapterIdx === idx;
                 return (
                   <button
                     key={chapter.label}
                     type="button"
+                    role="tab"
+                    aria-selected={isSelected}
                     onClick={() => handleChapterSelect(idx, chapter.seconds)}
-                    className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${
+                    className={`px-3.5 py-2 text-left font-mono text-[11px] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                       isSelected
-                        ? "border-black bg-black text-white"
-                        : "border-neutral-200 bg-neutral-50 text-neutral-600 hover:border-neutral-400 hover:text-black"
+                        ? "bg-white font-medium text-black"
+                        : "bg-transparent text-neutral-300 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     {chapter.label}
@@ -518,20 +518,20 @@ export function BrandFilm({ pausedByModal = false }) {
             </div>
 
             {hasActivated && (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-4 text-xs text-neutral-300">
                 <button
                   type="button"
                   onClick={handleToggleMute}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-600 transition-colors hover:border-black hover:text-black"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] py-1 font-medium transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   {isMuted ? (
                     <>
-                      <VolumeX className="h-3 w-3 text-accent" aria-hidden="true" />
+                      <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Unmute</span>
                     </>
                   ) : (
                     <>
-                      <Volume2 className="h-3 w-3 text-accent" aria-hidden="true" />
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Sound On</span>
                     </>
                   )}
@@ -540,9 +540,9 @@ export function BrandFilm({ pausedByModal = false }) {
                 <button
                   type="button"
                   onClick={() => handleChapterSelect(0, 0)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-neutral-600 transition-colors hover:border-black hover:text-black"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] py-1 font-medium transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Restart</span>
                 </button>
               </div>
@@ -555,14 +555,14 @@ export function BrandFilm({ pausedByModal = false }) {
 }
 
 /**
- * Lightbox modal player triggered from Hero "Watch Brand Film" CTA.
+ * Lightbox modal player triggered from Hero Walkthrough link.
  */
 export function BrandFilmModal({ open, onOpenChange }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl p-4 sm:p-6">
-        <DialogHeader className="pr-8">
-          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+        <DialogHeader>
+          <span className="font-sans text-xs font-medium uppercase tracking-[0.08em] text-neutral-500">
             {BRAND_FILM_CONTENT.eyebrow}
           </span>
           <DialogTitle>{BRAND_FILM_CONTENT.modalTitle}</DialogTitle>
@@ -571,7 +571,7 @@ export function BrandFilmModal({ open, onOpenChange }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="mt-4 aspect-video w-full overflow-hidden rounded-xl border border-neutral-200 bg-black">
+        <div className="mt-4 aspect-video w-full overflow-hidden rounded-[6px] border border-neutral-200 bg-black">
           {open && (
             <ModalVideoStage
               posterSrc={BRAND_FILM_CONTENT.posterSrc}

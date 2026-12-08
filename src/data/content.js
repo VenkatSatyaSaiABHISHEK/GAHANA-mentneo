@@ -1,23 +1,23 @@
 export const SITE_META = {
   brand: "Mentneo Gahana",
   brandUpper: "MENTNEO GAHANA",
-  productLine: "SMART HOME AUTOMATION PACKAGES",
-  packageSubtitle: "Basic, Medium & High-End Home Automation",
+  productLine: "2BHK, 3BHK & 4BHK HOME AUTOMATION",
+  packageSubtitle: "Basic, Medium & High-End Packages",
   priceFormatted: "₹2,20,216",
   priceNumeric: 220216,
-  priceLabel: "PACKAGES STARTING FROM ₹2,20,216",
+  priceLabel: "PACKAGES STARTING AT ₹2,20,216",
   totalPriceLabel: "BASIC ₹2,20,216 · MEDIUM ₹4,01,434 · HIGH-END ₹7,47,200",
-  gstNote: "GST treatment to be confirmed in final quotation.",
+  gstNote: "GST extra as applicable in the final quote.",
   estimateNote:
-    "Basic and Medium prices are proportional estimates based on unit quantities. Final pricing and site requirements are confirmed based on whether your property is a 2BHK, 3BHK, or 4BHK.",
-  tagline: "Smart Living Made Affordable. Your Home. Your Control.",
-  copyright: "© Mentneo",
+    "Basic and Medium figures are indicative estimates by room count. Exact hardware quantities and final pricing are confirmed after checking your 2BHK, 3BHK, or 4BHK floorplan.",
+  tagline: "Wired smart switches, curtains & security for Indian homes.",
+  copyright: "© 2026 Mentneo",
 };
 
 export const NAVBAR_CONTENT = {
   brand: "Mentneo Gahana",
   links: [
-    { label: "Package", href: "#package" },
+    { label: "Packages", href: "#package" },
     { label: "How it works", href: "#how-it-works" },
     { label: "Simulator", href: "#app" },
     { label: "Pricing", href: "#pricing" },
@@ -26,22 +26,16 @@ export const NAVBAR_CONTENT = {
 };
 
 export const HERO_CONTENT = {
-  eyebrow: "GAHANA · SMART HOME PACKAGES",
+  eyebrow: "GAHANA HOME AUTOMATION",
   title: "Mentneo Gahana",
-  subtitle: "2BHK Basic · 3BHK Medium · 4BHK High-End",
-  rotatingPhrases: [
-    "2BHK Basic.",
-    "3BHK Medium.",
-    "4BHK High-End.",
-    "Your Home.",
-    "Your Control.",
-    "Smart Living Made Affordable.",
-  ],
+  headline: "Wired home automation sized to your floorplan.",
+  subtitle:
+    "2BHK Basic, 3BHK Medium, and 4BHK High-End packages with room controllers, motorized curtains, door sensors, wall touch panel, and installation.",
   primaryCta: "Get a Quote",
   secondaryCta: "See Packages",
-  filmCta: "Watch Brand Film",
-  priceSummary: "BASIC ₹2,20,216 · MEDIUM ₹4,01,434 · HIGH-END ₹7,47,200",
-  scrollHint: "Scroll to explore",
+  filmCta: "Watch Walkthrough · 1:49",
+  priceSummary: "Basic ₹2,20,216 · Medium ₹4,01,434 · High-End ₹7,47,200",
+  scrollHint: "Explore packages",
 };
 
 export const PACKAGES_CATALOG = [
@@ -49,30 +43,30 @@ export const PACKAGES_CATALOG = [
     id: "basic",
     homeType: "2BHK",
     name: "BASIC PACKAGE",
-    tierBadge: "Basic · 2BHK",
-    subtitle: "Essential Automation",
+    tierBadge: "01 / 2BHK",
+    subtitle: "Lights, fans & entry alerts for 2BHK flats",
     price: 220216,
     priceFormatted: "₹2,20,216",
     summary:
-      "Core smart room automation for 2BHK residences with 2 room controllers, central gateway, PoE networking, smart door security, and complete installation.",
+      "Covers main living spaces and bedrooms in a 2BHK home with 2 room controllers, a central gateway, PoE switch, 1 WiFi access point, a main door sensor, and full wiring.",
     highlights: [
       "2 Smart Room Controllers (₹53,333)",
       "1 × 6 Channel Smart Relay Module (₹15,000)",
       "1 Central Gateway & Central Power Supply",
       "1 WiFi Access Point + PoE Network Switch",
-      "1 Smart Door Sensor + Installation",
+      "1 Main Door Sensor + Complete Wiring",
     ],
   },
   {
     id: "medium",
     homeType: "3BHK",
     name: "MEDIUM PACKAGE",
-    tierBadge: "Medium · 3BHK",
-    subtitle: "Advanced Automation",
+    tierBadge: "02 / 3BHK",
+    subtitle: "Touch panel, curtains & video door phone for 3BHK",
     price: 401434,
     priceFormatted: "₹4,01,434",
     summary:
-      "Upgraded 3BHK automation adding a Smart Touch Control Panel, presence sensors, motorized curtain control, Video Door Phone, and dual WiFi coverage.",
+      "Built for 3BHK homes with 4 room controllers, a wall touch panel, 2 presence sensors, 1 motorized curtain track, a video door phone, and 2 WiFi access points.",
     highlights: [
       "4 Smart Room Controllers + 2 Relay Modules",
       "1 Smart Touch Control Panel (₹51,000)",
@@ -85,18 +79,18 @@ export const PACKAGES_CATALOG = [
     id: "high-end",
     homeType: "4BHK",
     name: "HIGH-END PACKAGE",
-    tierBadge: "High-End · 4BHK",
-    subtitle: "Premium Luxury Automation",
+    tierBadge: "03 / 4BHK",
+    subtitle: "DALI dimming, dual curtains & full coverage for 4BHK",
     price: 747200,
     priceFormatted: "₹7,47,200",
     summary:
-      "Flagship 4BHK luxury automation with 6 room controllers, 4 relay modules, DALI Lighting Gateway, dual motorized curtains, 4 presence sensors, and triple WiFi mesh.",
+      "Covers a full 4BHK home or villa with 6 room controllers, 4 relay modules, DALI dimming, 2 motorized curtains, 4 presence sensors, and 3 WiFi access points.",
     highlights: [
       "6 Smart Room Controllers + 4 Relay Modules",
       "1 DALI Lighting Gateway (₹40,000)",
-      "4 Presence Sensors + 4 Smart Door Sensors",
       "2 Motorized Curtain Motors + Tracks",
-      "3 WiFi Access Points + Touch Panel + VDP",
+      "4 Presence Sensors + 4 Smart Door Sensors",
+      "Touch Panel + Video Door Phone + 3 WiFi APs",
     ],
   },
 ];
@@ -193,13 +187,12 @@ export const PACKAGE_FEATURES = [
     number: "01",
     id: "room-controllers-relays",
     houseZone: "lights",
-    segmentLabel: "Controllers",
-    gradientClass: "from-amber-50 via-yellow-50/60 to-white",
-    heading: "01. SMART ROOM CONTROLLERS & RELAYS",
+    segmentLabel: "Room Lights & Relays",
+    heading: "Smart Room Controllers & Relays",
     shortTitle: "Room Controllers & Relays",
-    shortSpec: "Basic: 2 · Medium: 4 · High-End: 6 Controllers",
+    shortSpec: "2 / 4 / 6 Controllers",
     summary:
-      "Dedicated Smart Room Controllers paired with 6-Channel Smart Relay Modules scale proportionately—2 controllers for 2BHK Basic, 4 for 3BHK Medium, and 6 with 4 relay modules for 4BHK High-End.",
+      "Each controller runs lights, fans, and appliances through 6-channel relay modules. We size the hardware to your flat: 2 controllers for 2BHK, 4 for 3BHK, and 6 for 4BHK.",
     points: [
       "Basic (2BHK): 2 Controllers · 1 Relay Module",
       "Medium (3BHK): 4 Controllers · 2 Relay Modules",
@@ -214,258 +207,256 @@ export const PACKAGE_FEATURES = [
     number: "02",
     id: "curtains-dali-lighting",
     houseZone: "fans",
-    segmentLabel: "Curtains & DALI",
-    gradientClass: "from-sky-50 via-blue-50/60 to-white",
-    heading: "02. MOTORIZED CURTAINS & DALI GATEWAY",
+    segmentLabel: "Fans, Curtains & DALI",
+    heading: "Motorized Curtains & DALI Dimming",
     shortTitle: "Motorized Curtains & DALI",
-    shortSpec: "Medium: 1 Motor · High-End: 2 Motors + DALI",
+    shortSpec: "1–2 Tracks + DALI (4BHK)",
     summary:
-      "Automated curtain motors with precision tracks transform living areas and suites in Medium and High-End packages, topped by a dedicated DALI Lighting Gateway for luxury architectural dimming.",
+      "Quiet motorized curtain tracks open and close living room or master bedroom drapes from your wall panel or phone. The 4BHK package adds a DALI gateway for smooth false-ceiling dimming.",
     points: [
       "Medium (3BHK): 1 Curtain Motor + Track",
       "High-End (4BHK): 2 Curtain Motors + Tracks",
-      "High-End Exclusive: 1 DALI Lighting Gateway",
+      "High-End (4BHK): 1 DALI Lighting Gateway",
     ],
     image: {
       src: "/images/fan-control.webp",
-      alt: "Resident controlling room comfort fixtures through smartphone",
+      alt: "Resident adjusting room fans and curtains through mobile controls",
     },
   },
   {
     number: "03",
     id: "presence-door-sensors",
     houseZone: "door",
-    segmentLabel: "Sensors",
-    gradientClass: "from-emerald-50 via-green-50/60 to-white",
-    heading: "03. PRESENCE & SMART DOOR SENSORS",
+    segmentLabel: "Entry & Presence Sensors",
+    heading: "Presence & Smart Door Sensors",
     shortTitle: "Presence & Door Sensors",
-    shortSpec: "1 to 4 Door Sensors · Up to 4 Presence Sensors",
+    shortSpec: "1–4 Door · 0–4 Presence",
     summary:
-      "Smart Door Sensors monitor entry openings across 1, 2, or 4 doors, while Presence Sensors in Medium and High-End tiers detect occupancy automatically to adjust room scenes.",
+      "Door sensors alert your phone when main or balcony doors open. In 3BHK and 4BHK homes, presence sensors switch lights on when someone walks in and off when the room clears.",
     points: [
-      "Basic: 1 Smart Door Sensor",
+      "Basic: 1 Main Door Sensor",
       "Medium: 2 Door Sensors · 2 Presence Sensors",
       "High-End: 4 Door Sensors · 4 Presence Sensors",
     ],
     image: {
       src: "/images/door-sensor.webp",
-      alt: "Resident receiving entry notification from smart door sensor",
+      alt: "Resident checking main door alert from smart door contact sensor",
     },
   },
   {
     number: "04",
     id: "touch-panel-video-door",
     houseZone: "camera",
-    segmentLabel: "Panel & VDP",
-    gradientClass: "from-violet-50 via-purple-50/60 to-white",
-    heading: "04. SMART TOUCH PANEL & VIDEO DOOR PHONE",
+    segmentLabel: "Touch Panel & Video Door",
+    heading: "Smart Touch Panel & Video Door Phone",
     shortTitle: "Touch Panel & Video Door",
-    shortSpec: "Included in Medium (3BHK) & High-End (4BHK)",
+    shortSpec: "Included in 3BHK & 4BHK",
     summary:
-      "Wall-mounted Smart Touch Control Panel gives effortless room-level control, paired with an integrated Video Door Phone to verify visitors remotely.",
+      "One flush glass wall panel replaces cluttered switchboards for rooms and curtains, while the integrated Video Door Phone lets you see and answer visitors at home or away.",
     points: [
-      "1 Smart Touch Control Panel (Medium & High-End)",
-      "1 Video Door Phone (Medium & High-End)",
-      "Mobile & Wall-Console Visitor Verification",
+      "1 Smart Touch Control Panel (3BHK & 4BHK)",
+      "1 Video Door Phone (3BHK & 4BHK)",
+      "Answer the door from wall screen or app",
     ],
     image: {
       src: "/images/security-camera.webp",
-      alt: "Smart camera and video door monitoring system watching over home",
+      alt: "Outdoor entry camera and video door monitoring module",
     },
   },
   {
     number: "05",
     id: "gateway-wifi-poe",
-    houseZone: "phone",
-    segmentLabel: "Gateway & WiFi",
-    gradientClass: "from-rose-50 via-pink-50/60 to-white",
-    heading: "05. CENTRAL GATEWAY, WIFI APs & PoE SWITCH",
+    houseZone: "controller",
+    segmentLabel: "Central Gateway & WiFi",
+    heading: "Central Gateway, WiFi APs & PoE Switch",
     shortTitle: "Gateway, WiFi APs & PoE",
-    shortSpec: "1 Central Gateway · 1–3 WiFi APs · PoE Switch",
+    shortSpec: "1 Gateway · 1–3 WiFi APs",
     summary:
-      "Every package is anchored by an enterprise-grade Central Gateway, PoE Network Switch, Central Power Supply, and 1 to 3 WiFi Access Points matched to your home size.",
+      "Every setup runs on a wired Central Gateway, PoE switch, and central power supply with 1 to 3 WiFi access points so controls stay responsive across concrete walls.",
     points: [
       "1 Central Gateway + 1 Central Power Supply",
-      "1 PoE Network Switch across all tiers",
-      "WiFi APs: 1 (Basic) · 2 (Medium) · 3 (High-End)",
+      "1 PoE Network Switch across all packages",
+      "WiFi APs: 1 (2BHK) · 2 (3BHK) · 3 (4BHK)",
     ],
     image: {
       src: "/images/phone-dashboard.webp",
-      alt: "User holding smartphone connected to the Gahana central gateway",
+      alt: "Resident checking Gahana central gateway controls on smartphone",
     },
   },
   {
     number: "06",
     id: "installation-commissioning",
     houseZone: "controller",
-    segmentLabel: "Installation",
-    gradientClass: "from-neutral-100 via-zinc-50/80 to-white",
-    heading: "06. INSTALLATION & CONFIGURATION",
-    shortTitle: "Installation & Commissioning",
-    shortSpec: "Basic ₹35K · Medium ₹45K · High-End ₹60K",
+    segmentLabel: "Wiring & Commissioning",
+    heading: "Installation & Handover",
+    shortTitle: "Installation & Handover",
+    shortSpec: "₹35K / ₹45K / ₹60K",
     summary:
-      "End-to-end physical installation, structured relay & PoE wiring, panel mounting, gateway setup, sensor calibration, and complete homeowner walkthrough.",
+      "Our technicians handle relay wiring inside your switchboards, PoE cabling, touch panel mounting, gateway setup, and a full family walkthrough at handover.",
     points: [
       "Controller, Relay & Gateway Mounting",
       "Network Switch & WiFi AP Commissioning",
-      "Full System Testing & Live Demonstration",
+      "Room-by-Room Testing & Family Handover",
     ],
     image: {
       src: "/images/technician-install.webp",
-      alt: "Technician character installing smart room controllers and relays",
+      alt: "Technician wiring smart room controllers inside wall enclosure",
     },
   },
 ];
 
 export const WHATS_INCLUDED_CONTENT = {
-  eyebrow: "Quantity-Scaled Architecture",
+  eyebrow: "HARDWARE BY HOME SIZE",
   heading: "What's included",
   subheading:
-    "Every tier scales real hardware quantities—room controllers, relay modules, sensors, curtain motors, and WiFi access points—for 2BHK, 3BHK, and 4BHK homes.",
+    "Each package includes the controllers, relays, sensors, curtain motors, and WiFi access points sized for a 2BHK, 3BHK, or 4BHK residence.",
 };
 
 export const NUMBERED_FEATURES_CONTENT = {
-  eyebrow: "Hardware & Engineering Ledger",
-  heading: "Scaled by home size.",
+  eyebrow: "SPECIFICATION SUMMARY",
+  heading: "Six hardware layers.",
 };
 
 export const HOW_IT_WORKS_CONTENT = {
-  eyebrow: "From floorplan to handover",
+  eyebrow: "FLOORPLAN TO HANDOVER",
   heading: "How it works",
   steps: [
     {
       step: "01",
       title: "Select 2BHK, 3BHK or 4BHK",
-      subtitle: "Right-Sized Controllers & Sensors",
+      subtitle: "Sized to your floorplan",
       description:
-        "We confirm your bedroom layout first—matching 2, 4, or 6 Smart Room Controllers, relay modules, door sensors, and WiFi access points accurately.",
+        "Share your 2BHK, 3BHK, or 4BHK plan so we map exact room controllers, relay modules, door sensors, and WiFi access points before wiring.",
       highlights: [
-        "2BHK · Basic (2 Controllers)",
-        "3BHK · Medium (4 Controllers)",
-        "4BHK · High-End (6 Controllers)",
+        "2BHK Basic: 2 Controllers",
+        "3BHK Medium: 4 Controllers",
+        "4BHK High-End: 6 Controllers",
       ],
-      image: {
-        src: "/images/technician-install.webp",
-        alt: "Technician inspecting smart home controllers and relays",
-      },
     },
     {
       step: "02",
       title: "Install & Configure",
       subtitle: "Gateway, Relays, PoE & Sensors",
       description:
-        "Our engineers mount the Central Gateway, PoE Network Switch, Central Power Supply, Smart Touch Panel, motorized curtains, and Video Door Phone cleanly.",
+        "Our technicians install the central gateway, PoE switch, touch panel, curtain motors, and video door phone neatly behind your switchboards.",
       highlights: [
         "Central Gateway & PoE Switch",
-        "Touch Panel & Curtain Setup",
+        "Touch Panel & Curtain Wiring",
         "Sensor & DALI Calibration",
       ],
-      image: {
-        src: "/images/security-camera.webp",
-        alt: "Smart home security and system configuration",
-      },
     },
     {
       step: "03",
-      title: "Control effortlessly",
+      title: "Run from wall or phone",
       subtitle: "App, Touch Panel & Automation",
       description:
-        "Manage lighting circuits, curtain tracks, presence automation, door security alerts, and video door calls from your Gahana app and wall console.",
+        "Switch lights and ceiling fans, draw curtains, check door alerts, and answer the video doorbell from the wall touch screen or Gahana app.",
       highlights: [
-        "Room-by-Room Control",
+        "Room-by-Room Controls",
         "Presence & Door Alerts",
-        "Smart Panel & App Sync",
+        "Wall Panel & App Sync",
       ],
-      image: {
-        src: "/images/phone-dashboard.webp",
-        alt: "Resident managing smart home via Gahana dashboard",
-      },
     },
   ],
 };
 
 export const APP_SHOWCASE_CONTENT = {
-  eyebrow: "INTERACTIVE 2BHK · 3BHK · 4BHK SIMULATOR",
-  heading: "Explore your floorplan live.",
-  revealParagraph:
-    "Switch between 2BHK Basic, 3BHK Medium, and 4BHK High-End layouts to see exactly how Mentneo Gahana scales room controllers, smart relays, presence sensors, motorized curtains, DALI dimming, WiFi coverage, and door security.",
-  highlights: [
-    "Scaled Room Controllers & Relays",
-    "Smart Touch Control Panel",
-    "Presence & Smart Door Sensors",
-    "Motorized Curtains & DALI Dimming",
-    "Video Door Phone & WiFi Mesh",
-  ],
+  eyebrow: "INTERACTIVE FLOORPLAN SIMULATOR",
+  heading: "Try a sample floorplan.",
+  subheading:
+    "Switch between 2BHK, 3BHK, and 4BHK layouts to test room lights, ceiling fans, DALI dimming, motorized curtains, presence sensors, WiFi coverage, and door alerts yourself.",
 };
 
 export const NEW_PRODUCTS_CONTENT = {
-  eyebrow: "NEW PRODUCTS · MENTNEO ECOSYSTEM",
-  heading: "Built for what comes next.",
+  eyebrow: "FEATURED & UPCOMING HARDWARE",
+  heading: "Wall touch control today. Voice next.",
   subheading:
-    "Alongside our Core Smart Home Packages, Mentneo brings dedicated hardware intelligence and voice automation into modern residences.",
-  ctaLabel: "Inquire About Packages",
+    "Alongside room controllers and relays, Mentneo builds a flush glass wall panel shipped in 3BHK and 4BHK packages, plus Sara voice control currently in development.",
+  ctaLabel: "Get a Quote",
   smartPanel: {
-    tag: "Featured Hardware · Medium & High-End",
+    tag: "Included in 3BHK & 4BHK Packages",
     title: "Gahana Smart Touch Control Panel",
     description:
-      "Included directly in our Medium (3BHK) and High-End (4BHK) packages—giving your family wall-mounted instant touch access to rooms, curtains, scenes, and Video Door Phone feeds.",
+      "Mounts flush on a living room or foyer wall to switch room lights, adjust DALI dimming, open curtains, trigger evening scenes, and answer the video door phone.",
     highlights: [
-      "Included in Medium & High-End Packages",
-      "Unified Room, Curtain & Scene Control",
-      "Integrated Video Door Monitor",
+      "Standard in Medium (3BHK) & High-End (4BHK)",
+      "Control lights, curtains & scenes from one screen",
+      "Built-in Video Door Phone intercom",
+    ],
+    scenes: [
+      { id: "morning", label: "Morning", lights: "85%", curtain: "Open", note: "Daylight + kitchen circuit on" },
+      { id: "evening", label: "Evening", lights: "45%", curtain: "Closed", note: "Warm ambient DALI dimming" },
+      { id: "away", label: "Away", lights: "Off", curtain: "Closed", note: "Door & presence alerts armed" },
     ],
   },
   sara: {
-    tag: "Upcoming Voice AI · Mentneo",
+    tag: "Upcoming Voice Control · In Development",
     title: "Meet Sara",
     description:
-      "Sara is Mentneo's upcoming conversational AI voice assistant designed to pair natively with Gahana's Central Gateway for natural hands-free room, curtain, and scene control.",
+      "Sara is Mentneo's upcoming voice assistant built to work locally with the Gahana Central Gateway, letting family members switch lights, adjust fan speed, or close curtains hands-free.",
     highlights: [
-      "Natural Voice Command Recognition",
-      "Room-Aware Controller & DALI Dimming",
-      "Seamless Sync with Central Gateway",
+      "Works with room controllers, fans & curtains",
+      "Supports multi-zone DALI dimming commands",
+      "Pairs directly with Gahana Central Gateway",
+    ],
+    commands: [
+      {
+        id: "dim",
+        prompt: '"Sara, dim living room lights to 40%"',
+        reply: "DALI Gateway adjusted Living Room ceiling warm lights to 40%.",
+      },
+      {
+        id: "curtains",
+        prompt: '"Sara, close master bedroom curtains"',
+        reply: "Motorized Track 01 closing Master Suite curtains.",
+      },
+      {
+        id: "door",
+        prompt: '"Sara, check front door status"',
+        reply: "Main Entrance contact closed · Video Door Phone standby.",
+      },
     ],
   },
 };
 
 export const PRICING_CONTENT = {
   eyebrow: "PACKAGE COMPARISON",
-  heading: "GAHANA – SMART HOME PACKAGES",
+  heading: "Packages & pricing",
   subtitle:
-    "Choose Basic (2BHK), Medium (3BHK), or High-End (4BHK) with full hardware quantity transparency.",
+    "Compare exact hardware quantities and installed pricing for 2BHK, 3BHK, and 4BHK homes.",
   startingBadge: "2BHK · 3BHK · 4BHK Tiers",
-  totalLabel: "ESTIMATED PACKAGE COST:",
+  totalLabel: "ESTIMATED PACKAGE COST",
   priceAmount: 220216,
   priceFormatted: "₹2,20,216",
-  gstNote: "GST treatment to be confirmed in final quotation.",
+  gstNote: "GST extra as applicable in the final quote.",
   ctaLabel: "Get a Quote",
 };
 
 export const FINAL_CTA_CONTENT = {
-  lines: ["Smart Living Made Affordable.", "Your Home. Your Control."],
-  subtext: "Basic ₹2,20,216 · Medium ₹4,01,434 · High-End ₹7,47,200.",
+  lines: ["Wire it right the first time.", "Book a home walkthrough."],
+  subtext: "Basic ₹2,20,216 · Medium ₹4,01,434 · High-End ₹7,47,200",
   ctaLabel: "Get a Quote",
 };
 
 export const FOOTER_CONTENT = {
   brand: "Mentneo Gahana",
-  copyright: "© Mentneo",
-  packageName: "Smart Home Automation Packages",
+  copyright: "© 2026 Mentneo",
+  packageName: "2BHK, 3BHK & 4BHK Smart Home Packages",
 };
 
 export const CONTACT_CARD_CONTENT = {
   heading: "Get in touch",
-  subheading: "Let's make your home smart.",
+  subheading: "Book a walkthrough for your home.",
   flipHint: "Tap the card to flip",
   front: {
     brandTitle: "Gahana",
     companySub: "Mentneo",
   },
   back: {
-    name: "ABHIRAM Y",
+    name: "Abhiram Y",
     designation: "",
     company: "Mentneo Gahana",
-    tagline: "Smart Living Made Affordable.",
+    tagline: "Wired smart home systems for Indian homes.",
     email: "official@saadhyam.com",
     phoneDisplay: "6281363741",
     phoneHref: "+916281363741",
@@ -479,29 +470,29 @@ export const CONTACT_CARD_CONTENT = {
 };
 
 export const GUIDE_CONTENT = {
-  name: "Gahana Tech Guide",
+  name: "Gahana Guide",
   storageKey: "mentneo_gahana_guide_dismissed",
   sectionMessages: {
-    top: "Hi! I'm your Gahana guide. Compare 2BHK, 3BHK & 4BHK packages!",
-    package: "See how controllers, sensors & gateways scale by package.",
-    features: "Six hardware & engineering layers explained cleanly.",
-    film: "Watch our 2-minute story on how Gahana works at home.",
-    "how-it-works": "Confirm 2BHK, 3BHK, or 4BHK before final quotation.",
-    app: "Switch between 2BHK Basic, 3BHK Medium & 4BHK High-End live!",
-    "new-products": "Explore Smart Touch Panel & upcoming Sara AI!",
-    pricing: "Compare Basic, Medium, and High-End quantity breakdowns.",
-    "final-cta": "Ready to confirm your home type for a quotation?",
-    contact: "Here is how to reach us. Call or save the contact!",
+    top: "Need quick links for 2BHK, 3BHK, or 4BHK packages? Tap here.",
+    package: "Hardware allocation across room controllers and relays.",
+    features: "Six hardware layers from relays to commissioning.",
+    film: "1:49 Telugu walkthrough of how Gahana works at home.",
+    "how-it-works": "Three steps from floorplan check to handover.",
+    app: "Test rooms, curtains, sensors, and WiFi on a sample plan.",
+    "new-products": "Explore the wall touch panel and upcoming Sara voice hub.",
+    pricing: "Itemized hardware breakup for 2BHK, 3BHK, and 4BHK.",
+    "final-cta": "Share your floorplan for final site pricing.",
+    contact: "Call, email, or save Abhiram Y's contact card.",
   },
   bookletTitle: "Mentneo Gahana Quick Guide",
-  bookletSubtitle: "Swipe or navigate to jump directly to any section.",
+  bookletSubtitle: "Jump to any section or request a quote.",
   cards: [
     {
       id: "whats-included",
       icon: "package",
       title: "What's included",
       description:
-        "Quantity-scaled hardware across Basic (2BHK), Medium (3BHK), and High-End (4BHK) tiers.",
+        "Controllers, relays, sensors, and wiring for 2BHK, 3BHK, and 4BHK homes.",
       buttonLabel: "View Hardware",
       target: "#package",
     },
@@ -510,16 +501,16 @@ export const GUIDE_CONTENT = {
       icon: "wrench",
       title: "How it works",
       description:
-        "Confirm bedroom count (2BHK/3BHK/4BHK), install Central Gateway & relays, and automate effortlessly.",
+        "Pick your flat size, wire the gateway and relays, and control rooms from wall or app.",
       buttonLabel: "See Steps",
       target: "#how-it-works",
     },
     {
       id: "the-app",
       icon: "smartphone",
-      title: "2BHK / 3BHK / 4BHK Simulator",
+      title: "Floorplan Simulator",
       description:
-        "Test lights, DALI dimming, motorized curtains, presence sensors, VDP & WiFi mesh live.",
+        "Test lights, DALI dimming, curtains, sensors, video intercom, and WiFi coverage.",
       buttonLabel: "Open Simulator",
       target: "#app",
     },
@@ -528,7 +519,7 @@ export const GUIDE_CONTENT = {
       icon: "tag",
       title: "Package Comparison",
       description:
-        "Basic ₹2,20,216 · Medium ₹4,01,434 · High-End ₹7,47,200 with full unit breakdown.",
+        "Basic ₹2,20,216 · Medium ₹4,01,434 · High-End ₹7,47,200 with full item prices.",
       buttonLabel: "Compare Plans",
       target: "#pricing",
     },
@@ -537,7 +528,7 @@ export const GUIDE_CONTENT = {
       icon: "contact",
       title: "Contact",
       description:
-        "Reach ABHIRAM Y at Mentneo Gahana—call, email, save vCard, or download the visiting card.",
+        "Call or email Abhiram Y, save phone contact, or download the visiting card.",
       buttonLabel: "View Contact Card",
       target: "#contact",
     },
@@ -546,7 +537,7 @@ export const GUIDE_CONTENT = {
       icon: "quote",
       title: "Get a Quote",
       description:
-        "Select 2BHK, 3BHK, or 4BHK and request your final site-verified quotation.",
+        "Choose 2BHK, 3BHK, or 4BHK to request a quote after a floorplan check.",
       buttonLabel: "Get a Quote",
       target: "quote-modal",
     },
@@ -554,50 +545,50 @@ export const GUIDE_CONTENT = {
 };
 
 export const BRAND_FILM_CONTENT = {
-  eyebrow: "BRAND FILM · HOW GAHANA WORKS",
-  heading: "Watch how Gahana transforms every room.",
+  eyebrow: "VIDEO TOUR · HOW GAHANA WORKS",
+  heading: "See how Gahana works inside a real home.",
   subtitle:
-    "A quick 2-minute story showing how manual switches evolve into unified wall-touch, mobile, and whole-family smart automation.",
+    "A 1:49 Telugu walkthrough showing how wall switchboards connect with touch panels and the Gahana app for everyone at home.",
   durationLabel: "01:49 HD",
   audioLabel: "Telugu Narration",
-  playLabel: "Watch Brand Film",
+  playLabel: "Watch Walkthrough",
   videoSrc: "/videos/gahana-brand-film.mp4",
   posterSrc: "/images/gahana-film-poster.webp",
   chapters: [
-    { label: "01. The Old Way", seconds: 0 },
-    { label: "02. Intelligent Walls", seconds: 20 },
-    { label: "03. Remote Control", seconds: 30 },
-    { label: "04. Touch Switches & App", seconds: 42 },
+    { label: "01. Switchboards", seconds: 0 },
+    { label: "02. Touch Walls", seconds: 20 },
+    { label: "03. Remote App", seconds: 30 },
+    { label: "04. Touch Switches", seconds: 42 },
   ],
-  modalTitle: "Mentneo Gahana — Brand Film",
+  modalTitle: "How Mentneo Gahana Works",
   modalDescription:
-    "How Mentneo Gahana connects wall switches, mobile control, and daily home routines (Telugu voiceover).",
+    "How Gahana connects wall switchboards, touch panels, and your phone (Telugu narration).",
 };
 
 export const QUOTE_DIALOG_CONTENT = {
-  title: "Request a Quotation",
+  title: "Get a Quote",
   description:
-    "Select your property size (2BHK, 3BHK, or 4BHK) and package tier. Our team will confirm exact quantities and share your final quotation.",
-  note: "GST treatment to be confirmed in final quotation.",
+    "Pick your flat size (2BHK, 3BHK, or 4BHK) and share your contact details. We will review your layout and share exact pricing.",
+  note: "GST extra as applicable in the final quote.",
   homeTypes: [
     { id: "2BHK", label: "2BHK · Basic (₹2,20,216)" },
     { id: "3BHK", label: "3BHK · Medium (₹4,01,434)" },
     { id: "4BHK", label: "4BHK · High-End (₹7,47,200)" },
   ],
   fields: {
-    homeTypeLabel: "Property Configuration",
+    homeTypeLabel: "Home Type",
     nameLabel: "Full Name",
     namePlaceholder: "Enter your name",
     phoneLabel: "Phone Number",
     phonePlaceholder: "+91 98XXX XXXXX",
-    cityLabel: "City / Location",
+    cityLabel: "City / Location (Optional)",
     cityPlaceholder: "e.g., Hyderabad, Bengaluru, Pune",
     notesLabel: "Additional Notes (Optional)",
-    notesPlaceholder: "Floorplan notes, construction stage, preferred timeline",
+    notesPlaceholder: "Floorplan stage, construction timeline, questions",
   },
-  submitLabel: "Submit Quote Request",
-  submittingLabel: "Submitting...",
+  submitLabel: "Request Quote",
+  submittingLabel: "Sending...",
   successTitle: "Thank you!",
   successMessage:
-    "Thank you for contacting Mentneo Gahana. Your quotation request has been received, and our team will reach out to you shortly with your customized package details.",
+    "Thanks, we received your request. Our team will call you within one business day to check your floorplan and confirm exact pricing.",
 };
